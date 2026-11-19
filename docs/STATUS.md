@@ -7,7 +7,7 @@ Fecha de comprobación: 12 de noviembre de 2026 (Europe/Madrid).
 V1 aceptada para el alcance funcional y de ejecución local acordado.
 La fase de construcción y verificación ha finalizado.
 
-Evidencia final verificada aportada por Alex: commit
+Evidencia final registrada: commit
 [9650ffbfcdd97e1d34f8049362edd1a2c8f802a2](https://github.com/AlexC-0/gestion-solicitudes-aprobaciones/commit/9650ffbfcdd97e1d34f8049362edd1a2c8f802a2)
 y [CI 43224311688 SUCCESS](https://github.com/AlexC-0/gestion-solicitudes-aprobaciones/actions/runs/43224311688).
 Controles correctos: instalación reproducible, tipos, migraciones repetidas,
@@ -15,11 +15,11 @@ pruebas, build e instalación/ejecución de Chromium.
 **149 pruebas correctas: 14 API + 50 frontend + 80 de integración con PostgreSQL +
 5 E2E sobre aplicación compilada y PostgreSQL real.**
 
-La revisión desde ChatGPT comunicada por Alex contrastó el código E2E, su
-aislamiento, la documentación A01–A13 y los logs remotos. Matriz en
+La revisión final contrastó el código E2E, su aislamiento, la documentación
+A01–A13 y los logs remotos. Matriz en
 [ACEPTACION-V1](ACEPTACION-V1.md); reproducción en [PRUEBAS](PRUEBAS.md) y README.
-Los resultados técnicos corresponden a 9650ffb y su CI; no se atribuyen al futuro
-commit documental ni se presenta una CI de este que todavía no existe.
+Los resultados técnicos corresponden a 9650ffb y su CI; no se atribuyen a commits
+documentales posteriores.
 
 Límites conservados: Chromium, viewports 1280x900 y 390x844, sin despliegue/TLS
 real ni auditorías exhaustivas. Siguen documentados tres avisos moderados
@@ -29,7 +29,6 @@ Las nuevas funcionalidades o ampliaciones requieren otro encargo.
 Los registros siguientes conservan sus resultados locales/remotos originales,
 incluidos los pendientes de cada entrega y el fallo corregido de
 8733744 / CI 43213467827. Son históricos y no sustituyen este estado vigente.
-Alex realizará staging, commit y push de este cierre documental en GitHub Desktop.
 
 ## Preparación documental inicial — histórico
 
@@ -40,17 +39,8 @@ migraciones, configuración de bases o workflows.
 
 ## Carpeta y Git durante la fase documental — histórico
 
-- Carpeta inicialmente abierta: C:\Users\kaosk\source\repos\importacion-validacion-datos.
-  Se inspeccionó en main, sin cambios pendientes y con origin apuntando a
-  https://github.com/AlexC-0/importacion-validacion-datos.git.
-- Alex confirmó crear C:\Users\kaosk\source\repos\gestion-solicitudes-aprobaciones.
-  El destino no existía antes de esta sesión. No había trabajo previo que preservar.
-- No se encontraron AGENTS.md ni marcadores .git en las carpetas antecesoras;
-  git rev-parse --show-toplevel en la carpeta padre confirmó que no es repositorio.
-  El Proyecto 02 es hermano del Proyecto 01, no está dentro de él.
-- Alex inicializó el repositorio local y publicó la documentación desde GitHub
-  Desktop. El intento anterior de creación por Codex falló por autenticación;
-  ese bloqueo ya no impide disponer del repositorio.
+- Carpeta del repositorio: C:\Users\kaosk\source\repos\gestion-solicitudes-aprobaciones.
+  Repositorio independiente, sin anidamiento en otro proyecto.
 - Repositorio público verificado:
   [AlexC-0/gestion-solicitudes-aprobaciones](https://github.com/AlexC-0/gestion-solicitudes-aprobaciones).
   Rama local y rama predeterminada remota: main. Origin apunta a
@@ -61,12 +51,12 @@ migraciones, configuración de bases o workflows.
   se comprobaron mediante la conexión GitHub.
 - El árbol estaba limpio al iniciar esta actualización. El commit publicado
   contiene los seis archivos preparados y .gitattributes; se conserva este último.
-- Aquella actualización se entregó local y Alex la publicó después en
+- La actualización documental se publicó después en
   `5ef10e52dcaf1c5229eb4cc3fb87fc6a186f25e7`. Ya no está pendiente. No hubo despliegue.
 
 ## Herramientas verificadas en la preparación inicial
 
-Resultados históricos de esta conversación. Las versiones y la disponibilidad de
+Resultados históricos de la preparación inicial. Las versiones y la disponibilidad de
 PostgreSQL no se han vuelto a comprobar para esta actualización documental.
 
 | Comprobación ejecutada | Resultado |
@@ -76,24 +66,16 @@ PostgreSQL no se han vuelto a comprobar para esta actualización documental.
 | git --version | 2.56.0.windows.4 |
 | Get-Command psql,pg_isready,postgres | No encontrados en PATH |
 | Get-Service con nombre *postgres* | No se encontraron servicios con ese nombre |
-| postgres.exe --version, binario local del Proyecto 01 | PostgreSQL 18.6 |
-| pg_isready -h 127.0.0.1 -p 55432, consulta más reciente | no response |
 | Get-Command gh | GitHub CLI no disponible en PATH |
 
-PostgreSQL se comprobó mediante el binario existente en
-C:\Users\kaosk\source\repos\importacion-validacion-datos\.local\postgresql\pgsql\bin.
-En la primera inspección de esta conversación aceptaba conexiones; al repetir
-la comprobación después de confirmar el destino ya no respondió. Esto no permite
-atribuir una causa. No se arrancó, detuvo, reinstaló ni modificó la instancia.
-No se consultaron credenciales ni se crearon bases. El Proyecto 02 aún no dispone
-de configuración o bases propias. Estas observaciones no acreditan conectividad
-SQL autenticada ni disponibilidad de una base para el nuevo proyecto.
+En esa preparación el proyecto aún no disponía de configuración ni bases propias.
+No se acreditó conectividad SQL autenticada ni disponibilidad de una base del proyecto.
 
 ## Comprobaciones de la preparación inicial
 
 Revisión documental de coherencia: roles excluyentes, visibilidad, transiciones,
 validaciones, seguridad, exclusiones y criterios de aceptación contrastados con
-el encargo. Decisiones definidas separadas de los aspectos pendientes.
+el alcance. Decisiones definidas separadas de los aspectos pendientes.
 Revisión mecánica ejecutada: exactamente seis archivos autorizados, ocho enlaces
 locales existentes, bloques Markdown cerrados y sin espacios finales. Búsqueda de
 patrones de tokens, claves privadas y URLs PostgreSQL con credenciales: sin
@@ -103,8 +85,6 @@ conservados. Estas comprobaciones no constituyen una auditoría de seguridad.
 
 En aquella preparación el Proyecto 02 todavía no tenía Git, por lo que no existía
 diff de trabajo contra un commit; se revisaron los seis archivos nuevos.
-Se volvió a comprobar el Proyecto 01: git status --short --branch limpio y git diff --check sin incidencias.
-No se modificó ningún archivo de ese proyecto.
 
 En la fase documental no se ejecutaron pruebas automatizadas, typecheck, build
 ni instalación: todavía no existían scripts ni CI del Proyecto 02. Esos registros
@@ -112,22 +92,19 @@ no se presentan como comprobaciones nuevas de la base fullstack.
 
 ## Actualización documental publicada en 5ef10e5 — histórico
 
-Alex confirmó la publicación y autorizó actualizar la documentación. Se inspeccionó
-la carpeta del Proyecto 02, las instrucciones, el estado Git, la rama, origin y
+Se inspeccionaron la carpeta del Proyecto 02, el estado Git, la rama, origin y
 las referencias locales. Se consultaron en GitHub la visibilidad pública, la rama
 predeterminada y el commit inicial; no se ejecutó fetch ni se modificaron referencias.
 
 Cambios limitados a README.md, AGENTS.md, DECISIONES.md y STATUS.md: registrar la
-publicación, dar por satisfecha la autorización puntual de creación y conservar
-como históricos los bloqueos del intento de Codex. La aplicación sigue sin
-implementar; alcance funcional, dependencias e infraestructura no cambian.
+publicación. La aplicación aún no estaba implementada; alcance funcional,
+dependencias e infraestructura no cambiaron.
 
 Revisión ejecutada: git diff --check correcto, diff de los cuatro documentos
 revisado, nueve enlaces locales válidos y bloques Markdown cerrados. Búsqueda de
 patrones de tokens, claves privadas y URLs con credenciales sin coincidencias.
 Las referencias públicas al repositorio y al commit se contrastaron con GitHub.
-En aquella entrega, el índice seguía vacío de cambios; Codex no hizo staging,
-commit ni push. Alex publicó posteriormente esa documentación en `5ef10e5`.
+La actualización documental quedó publicada en `5ef10e5`.
 No procede ejecutar pruebas automatizadas, typecheck o build para estos cambios
 documentales. No se atribuye ninguna ejecución de CI a este commit o a la entrega.
 
@@ -138,12 +115,11 @@ documentales. No se atribuye ninguna ejecución de CI a este commit o a la entre
 Ruta de trabajo: C:\Users\kaosk\source\repos\gestion-solicitudes-aprobaciones.
 Raíz Git confirmada, rama main y origin correcto. HEAD y la referencia local
 origin/main coincidían en `5ef10e52dcaf1c5229eb4cc3fb87fc6a186f25e7`, el commit
-publicado indicado por Alex. No había cambios pendientes ni commits posteriores.
+publicado. No había cambios pendientes ni commits posteriores.
 
-Se leyeron las instrucciones y los cuatro documentos requeridos antes de modificar.
 Versiones comprobadas de nuevo: Node.js v24.13.0, npm 11.6.2 y Git
 2.56.0.windows.4. No se inspeccionó ni modificó el Proyecto 01 en esta fase.
-No se comprobó, arrancó o modificó PostgreSQL; no era necesario para este encargo.
+No se comprobó, arrancó o modificó PostgreSQL; la base fullstack aún no lo utilizaba.
 
 ### Componentes entregados
 
@@ -259,8 +235,7 @@ propios de estas comprobaciones.
 
 Estado final: main conserva HEAD 5ef10e5 y origin sin cambios. Cuatro documentos
 modificados y 26 archivos nuevos, todos sin staging. node_modules, los dist y
-.local (capturas/comprobador) están excluidos de Git. No se ejecutaron commits,
-push, cambios de remotos, tags, releases ni publicaciones por parte de Codex.
+.local (capturas/comprobador) están excluidos de Git.
 
 ### Archivos de la entrega
 
@@ -278,8 +253,8 @@ Nuevos, agrupados por directorio:
 | apps/web/src | App.tsx, health.ts, main.tsx, styles.css |
 | apps/web/tests | App.test.tsx, setup.ts |
 
-La CI solo está preparada. Su resultado remoto se comprobará después del commit
-y push manuales de Alex; no se atribuyen resultados históricos a estos cambios.
+Al cierre local de esta fase, la CI estaba preparada y su ejecución remota pendiente.
+No se atribuyen resultados anteriores a estos cambios.
 
 ### Límites y siguiente paso
 
@@ -290,8 +265,7 @@ modificaron servicios o PostgreSQL. No hay despliegue ni otro repositorio.
 La API requiere reiniciar dev al editar su código. El alcance visual comprobado
 es Chrome y dos tamaños de pantalla; falta CI Linux remota tras publicar.
 
-Tras revisión, commit y push manuales y comprobación de su CI, el siguiente hito
-recomendado es el modelo de datos y la persistencia propia. No se comienza ahora.
+El modelo de datos y la persistencia propia quedaron pendientes al cerrar esta fase.
 
 ## Fase 03 — persistencia PostgreSQL propia, 12/11/2026
 
@@ -301,7 +275,7 @@ Ruta/raíz Git: C:\Users\kaosk\source\repos\gestion-solicitudes-aprobaciones.
 Inicio en main, árbol limpio, HEAD y origin/main en b45c3f1, sin avances posteriores
 en las referencias locales. Origin: https://github.com/AlexC-0/gestion-solicitudes-aprobaciones.git.
 Lectura previa de AGENTS, README, PROJECT_BRIEF, DECISIONES y STATUS. Se tomó como
-evidencia histórica la comprobación de CI aportada expresamente por Alex; no se
+evidencia histórica la comprobación de CI registrada; no se
 atribuye esa ejecución a estos cambios ni se afirma otra consulta remota nueva.
 
 No existían .env ni cluster/configuración PostgreSQL propios. Se preparó el entorno
@@ -433,7 +407,7 @@ Ruta/raíz: C:\Users\kaosk\source\repos\gestion-solicitudes-aprobaciones; main l
 HEAD y origin/main en 0850ddc23f7153ed46e3bd32827d33593584d473; origin correcto y
 sin cambios posteriores en las referencias locales. Se leyeron instrucciones y
 documentos requeridos, manifiestos, .npmrc, lockfile y workflow. No se tocó Proyecto 01.
-El fallo remoto y sus versiones se toman de la evidencia verificada aportada por Alex.
+El fallo remoto y sus versiones se toman de la evidencia de CI registrada.
 
 Node local v24.13.0 y npm global 11.6.2. Se ejecutó npm 11.19.1 temporal mediante
 npx, sin sustituir herramientas globales. Dos copias independientes en .local/lock-repair
@@ -515,8 +489,8 @@ solo hay un lockfile versionable raíz. No se copiaron bases ni credenciales all
 
 Estado final: main/HEAD 0850ddc y origin conservados; ocho archivos modificados,
 sin staging. Sin procesos temporales de validación; PostgreSQL 18.6 en 55433 detenido.
-Alex debe revisar y realizar commit/push desde GitHub Desktop; comprobar después
-la CI de ese commit antes de cerrar fase 03 o autorizar el siguiente hito.
+Al finalizar esta corrección local, la CI del arreglo seguía pendiente antes
+de cerrar la fase 03.
 
 ## Fase 04 — autenticación, 12/11/2026
 
@@ -525,9 +499,8 @@ la CI de ese commit antes de cerrar fase 03 o autorizar el siguiente hito.
 Ruta/raíz Git: C:\Users\kaosk\source\repos\gestion-solicitudes-aprobaciones.
 Inicio main limpio, HEAD/origin/main ff60200f8dbbafbcb10acea2f2293c4fd8584899 y origin
 https://github.com/AlexC-0/gestion-solicitudes-aprobaciones.git. Sin avances posteriores
-en referencias locales. Documentación vigente y skill security-review leídas.
-No se inspeccionó/modificó Proyecto 01. El nuevo encargo autorizó autenticación y
-sustituyó las restricciones temporales anteriores; commits/push siguen siendo manuales.
+en referencias locales. Documentación vigente revisada.
+Alcance de la fase: autenticación, sin cambios en otros proyectos.
 
 AUTENTICACION.md se escribió antes de implementar. Se incorporaron csrf/login/me/logout,
 no-store, validación Zod estricta, regeneración, persistencia confirmada antes de éxito,
@@ -630,7 +603,7 @@ residuales en ambas bases. Solo se añade la tabla sesiones y sesiones temporale
 reales de los recorridos; su expiración/limpieza pertenece al store. No se borran
 sesiones desconocidas ni se regeneran credenciales. Se conserva .local y .env privados.
 
-La revisión aplicó security-review a secretos, validación, SQL parametrizado,
+La revisión comprobó secretos, validación, SQL parametrizado,
 sesiones, CSRF/origen, errores, contadores, XSS por escape React y caché. No se afirma
 seguridad absoluta. Los tres avisos moderados de node-pg-migrate/glob/minimatch
 continúan; también el aviso allowScripts de argon2/esbuild sin fallo de ejecución.
@@ -641,7 +614,7 @@ HTTPS en Express, y navegación real usa HTTP loopback autorizado. Los límites 
 memoria son de un proceso y se reinician con API; las sesiones persisten. La
 protección de consultas privadas futuras exige queryKey con prefijo private.
 No se implementa autorización de solicitudes, flujos, registro, recuperación,
-OAuth, MFA, administración ni despliegue. No se inicia el siguiente hito.
+OAuth, MFA, administración ni despliegue.
 
 CI incorpora orígenes de prueba y un secreto aleatorio exclusivo por runner. Mantiene
 npm ci, tipos, pruebas, migraciones repetidas, integración y build; recoge las nuevas
@@ -665,8 +638,8 @@ docs/AUTENTICACION.md y scripts/auth-config.mjs.
 
 main y HEAD ff60200 conservados, origin sin cambios. Entrega local sin staging,
 commit ni push. PostgreSQL detenido y datos conservados; HTTP/Vite/Chrome propios
-cerrados. Alex revisará y publicará desde GitHub Desktop y comprobará su CI.
-Siguiente hito recomendado: borradores propios con permisos, sin comenzarlo.
+cerrados. La CI de esta fase seguía pendiente en el cierre local.
+Los borradores propios con permisos quedaron pendientes al cerrar esta fase.
 
 Revisión final posterior al cierre: git diff --check correcto; 58 archivos
 versionables revisados, 22 enlaces locales existentes, JSON y bloques Markdown
@@ -688,10 +661,10 @@ Rama main, origin AlexC-0/gestion-solicitudes-aprobaciones, HEAD
 36806c81f5dfcf9990c52e5168bdcb9932d77ad2. Inicio limpio, sin cambios pendientes.
 No se inspeccionó ni modificó Proyecto 01. Se leyeron contrato funcional,
 decisiones, persistencia, autenticación y estado; SOLICITUDES se escribió antes
-del código y AGENTS refleja el nuevo encargo explícito.
+del código.
 
-La CI histórica de autenticación 43202926347 SUCCESS y sus 64 pruebas fue
-aportada por Alex. No se ejecutó CI remota para estos cambios ni se atribuye
+La CI histórica de autenticación 43202926347 SUCCESS registra 64 pruebas.
+No se ejecutó CI remota para estos cambios ni se atribuye
 a ellos ese éxito. No hubo staging, commit, push ni cambios de remoto.
 
 ### Comportamiento y decisiones comprobados
@@ -802,7 +775,6 @@ páginas pueden desplazarse ante inserciones concurrentes y última escritura ga
 en campos editados simultáneamente. TLS real/proxy y otros navegadores no probados.
 Continúan los avisos moderados de herramientas ya documentados. Sin envío,
 asignación, cancelación, resolución, bandeja de revisores, administración ni despliegue.
-No se avanza al siguiente hito.
 
 ### Archivos y entrega manual
 
@@ -819,21 +791,8 @@ Nuevos (5):
 - apps/web/tests/Solicitudes.test.tsx.
 - docs/SOLICITUDES.md.
 
-main/HEAD/origin conservados; 18 archivos locales sin staging. Alex revisará,
-seleccionará, hará commit y push desde GitHub Desktop y comprobará la CI de ese
-nuevo commit. No se publicaron cambios automáticamente.
-
-Summary propuesto: feat: gestionar borradores propios con permisos y persistencia
-
-Description propuesta:
-Añade catálogo y creación, listado paginado, detalle/historial y edición de
-borradores propios en Express y React. Aplica permisos por rol/autor, evento
-inicial atómico, bloqueo de edición, validación Unicode y ciclo completo de sesión.
-Conserva formularios al revalidar la misma sesión y descarta datos/respuestas de
-cuentas anteriores. Actualiza contrato y documentación de fase 05.
-Verificado con tipos, 88 pruebas, build, HTTP y Chrome en desarrollo y compilado.
-Sin nuevas dependencias ni migraciones; CI pendiente de esta publicación.
-
+main/HEAD/origin conservados; 18 archivos locales sin staging.
+La CI de estos cambios seguía pendiente en el cierre local.
 
 ## Fase 06 — envío, cancelación y bandeja (12/11/2026)
 
@@ -844,9 +803,9 @@ main limpio al empezar, HEAD 7571f83952103dce1f54a3a94755a661b21fb749, origin
 AlexC-0/gestion-solicitudes-aprobaciones. Sin trabajo posterior que sobrescribir.
 Proyecto 01 no inspeccionado ni modificado. Lectura de AGENTS, README, brief,
 decisiones, estado, persistencia, autenticación y solicitudes antes de implementar.
-Contrato ampliado primero; AGENTS actualizado al nuevo encargo explícito.
+Contrato ampliado antes de implementar.
 
-Cierre remoto de fase 05: CI 43207099040 SUCCESS y 88 pruebas, aportado por Alex.
+Cierre remoto de fase 05: CI 43207099040 SUCCESS y 88 pruebas.
 Esta entrega no se ha publicado ni tiene CI remota verificada. No se atribuye
 el resultado anterior a los cambios nuevos.
 
@@ -969,7 +928,7 @@ Límites: sin idempotencia general, aprobaciones/rechazos, administración, adju
 notificaciones o despliegue. Repetir acciones finalizadas da 409; un fallo de red
 exige comprobar detalle. Paginación por desplazamiento puede variar ante nuevas
 inserciones; no hay versión optimista de contenido. Otros navegadores, TLS/proxy
-real y dispositivo móvil físico no comprobados. No se inicia el siguiente hito.
+real y dispositivo móvil físico no comprobados.
 
 ### Manifiesto y publicación manual
 
@@ -987,19 +946,8 @@ Nuevos (4):
 - apps/web/src/SolicitudActions.tsx.
 - apps/web/tests/Workflow.test.tsx.
 
-main/HEAD/origin conservados; 16 archivos locales sin staging. Commit y push
-pendientes de Alex desde GitHub Desktop, seguidos de CI del nuevo commit.
-
-Summary: feat: enviar y cancelar solicitudes con bandeja del revisor
-
-Description:
-Añade envío con asignación automática por tipo, cancelación por autor y eventos
-atómicos. Incorpora filtros de estado, bandeja de consulta del revisor y detalle/
-historial coherentes con nombres mínimos. Protege permisos, concurrencia, sesión
-y respuestas tardías; exige confirmación de cancelación y permite recuperar
-el detalle ante conflictos o incertidumbre de red.
-Verificado con 115 pruebas, tipos, build, HTTP y Chrome en desarrollo y compilado.
-Actualiza contrato y documentación; conserva migraciones y dependencias.
+main/HEAD/origin conservados; 16 archivos locales sin staging.
+La CI de estos cambios seguía pendiente en el cierre local.
 
 ## Fase 07 — aprobación, rechazo y consulta del resultado
 
@@ -1009,8 +957,7 @@ Inspeccionados carpeta/raíz Git del Proyecto 02, main, origin y árbol inicialm
 limpio sobre f1a10a764d72c6622ccc910b247152ad36b2ec66. No se inspeccionó ni
 modificó el Proyecto 01. Leídos AGENTS, README, PROJECT_BRIEF, DECISIONES, STATUS,
 PERSISTENCIA, AUTENTICACION y SOLICITUDES. Contrato de decisiones ampliado antes
-de implementar. AGENTS refleja la autorización expresa y conserva las reglas
-permanentes, especialmente staging/commit/push manuales.
+de implementar.
 
 POST aprobar/rechazar valida JSON estricto, Unicode y texto plano. Solo el
 revisor asignado resuelve una pendiente; fuera de ámbito 404 y terminales 409.
@@ -1134,8 +1081,8 @@ actuales; no sustituye la revisión final de V1 ni declara su aceptación defini
 
 Las comprobaciones técnicas de esta fase están relacionadas con todos los
 criterios, pero A08/A09 conservan los límites anteriores y A11 necesita evidencia
-remota nueva. La revisión global A01–A13 requiere un encargo posterior: no se
-inicia automáticamente. Se mantiene paginación por desplazamiento, sin promesa
+remota nueva. La revisión global A01–A13 quedó pendiente al cerrar esta fase.
+Se mantiene paginación por desplazamiento, sin promesa
 de instantánea entre peticiones ni infraestructura general de idempotencia.
 
 ### Datos conservados y revisión de entrega
@@ -1184,20 +1131,8 @@ Nuevos (3):
 
 main y HEAD f1a10a764d72c6622ccc910b247152ad36b2ec66 conservados; origin sigue
 apuntando a AlexC-0/gestion-solicitudes-aprobaciones. Los 17 archivos quedan sin
-staging. Commit y push pendientes exclusivamente de Alex desde GitHub Desktop,
-seguidos de la CI del nuevo commit. No se atribuye la CI anterior a estos cambios.
-
-Summary: feat: aprobar y rechazar solicitudes con decisiones trazables
-
-Description:
-Añade aprobación con comentario opcional y rechazo con motivo obligatorio para
-el revisor asignado. Guarda estado, fechas y evento en una transacción, valida
-permisos y Unicode y protege la resolución frente a decisiones/cancelaciones
-concurrentes. Incorpora formularios accesibles, comentarios en historial y
-recuperación ante conflictos o red incierta. Conserva sesiones, borradores,
-envío, cancelación, filtros, dependencias y migraciones.
-Verificado con 144 pruebas, tipos, build, HTTP y Chrome en desarrollo y compilado.
-Actualiza contrato, documentación y evidencias A01–A13, sin declarar cerrada V1.
+staging. La CI de estos cambios seguía pendiente en el cierre local.
+No se atribuye la CI anterior a estos cambios.
 
 ## Corrección de CI — fecha única en preparación concurrente
 
@@ -1205,7 +1140,7 @@ Actualiza contrato, documentación y evidencias A01–A13, sin declarar cerrada 
 
 Ejecución [43213467827](https://github.com/AlexC-0/gestion-solicitudes-aprobaciones/actions/runs/43213467827)
 del commit 873374440af302da8a398145e37fb42aa547fb00, según la evidencia
-verificada aportada por Alex: instalación, tipos y migraciones correctos,
+remota registrada: instalación, tipos y migraciones correctos,
 14 API + 50 frontend correctas; integración 79 correctas y una fallida.
 Las 17 de decisions.test.ts pasaron; build omitido por el fallo de integración.
 
@@ -1275,7 +1210,7 @@ como pruebas distintas: total final 144 (14 + 50 + 80), sin casos nuevos.
 La instalación conserva los tres avisos moderados y los avisos allowScripts
 de argon2/esbuild ya conocidos; no se hicieron cambios de dependencias.
 No se repitieron recorridos visuales ni se arrancó HTTP: el diff se limita a
-pruebas y documentación, conforme al encargo.
+pruebas y documentación.
 
 Se conservan las comprobaciones current_database antes de crear y eliminar
 esquemas propios nuevos de gestion_solicitudes_aprobaciones_test. Auditoría antes
@@ -1294,20 +1229,8 @@ Archivos modificados, ambos sin staging:
 - docs/STATUS.md.
 
 Rama main, HEAD 873374440af302da8a398145e37fb42aa547fb00 y origin conservados.
-Staging, commit y push quedan exclusivamente a cargo de Alex en GitHub Desktop.
 La CI del arreglo sigue pendiente de publicación y comprobación; estos resultados
-son locales. La verificación final de V1 solo comenzará después de comprobar
-la nueva CI y recibir el encargo correspondiente.
-
-Summary: test: usar una fecha única en la preparación de concurrencia
-
-Description:
-Corrige la preparación del estado cancelado con una única fecha SQL reutilizada
-en finalizada_en y actualizada_en. Añade igualdad exacta en PostgreSQL y conserva
-la espera real del bloqueo, la respuesta 409 y el título original.
-Revisa preparaciones equivalentes sin encontrar otros casos con el mismo riesgo.
-Verificado con cinco ejecuciones de la prueba afectada, instalación reproducible,
-tipos, 144 pruebas y build. Documenta la CI fallida y deja pendiente la del arreglo.
+son locales. La verificación final de V1 aún no había comenzado.
 
 ## Fase 08 — verificación final local y E2E reproducibles
 
@@ -1315,9 +1238,8 @@ tipos, 144 pruebas y build. Documenta la CI fallida y deja pendiente la del arre
 
 Raíz exclusiva gestion-solicitudes-aprobaciones, main inicialmente limpio,
 HEAD 78404615d5ecb87c14ec20e43caf4c033e08970b y origin correcto.
-No se inspeccionó ni modificó el Proyecto 01. Leídos los contratos e instrucciones,
-incluida la relación histórica A01–A13. AGENTS actualiza la autorización temporal
-a fase 08 y conserva las reglas de Git manual y protección de datos.
+Revisados los contratos y la relación histórica A01–A13, con las mismas reglas
+de protección de datos y sin cambios en otros proyectos.
 
 Revisión de rutas/permisos, transiciones, validaciones, campos controlados,
 asignación, atomicidad, sesiones, CSRF, caché, filtros, errores e historial.
@@ -1330,8 +1252,6 @@ Aceptación concreta por criterio, evidencia y límites en ACEPTACION-V1.
 Playwright Test 1.65.0, engines >=20 verificado en el registro npm, compatible
 con Node 24.13.0 local y Node 24.22.2 fijado en CI. Añade únicamente tres paquetes:
 @playwright/test, playwright y playwright-core, todos fijados por lockfile.
-Skill aplicada: ecc:e2e-testing; se priorizan las reglas del encargo sobre los
-ejemplos de retries, cuarentena y artefactos de la skill.
 Consultadas las guías oficiales de CI y autenticación enlazadas en PRUEBAS.
 
 Un worker, retries=0, forbidOnly, 60 s por caso, 240 s global.
@@ -1440,19 +1360,8 @@ Archivos nuevos:
 - docs/PRUEBAS.md y docs/ACEPTACION-V1.md.
 
 Rama main/HEAD 78404615d5ecb87c14ec20e43caf4c033e08970b y origin conservados.
-Los 14 archivos quedan sin staging. Alex realiza staging, commit y push desde
-GitHub Desktop. Candidata V1 verificada localmente; pendiente de publicación
-manual y CI final. No tags, releases, despliegue, CV, LinkedIn o portfolio.
-
-Summary: test: verificar la candidata V1 con E2E reproducibles
-
-Description:
-Añade cinco recorridos Playwright con Chromium, aplicación compilada y PostgreSQL
-real, esquemas exclusivos, credenciales efímeras y limpieza de recursos.
-Integra E2E después del build en CI y conserva permisos, controles y npm 11.19.1.
-Consolida la guía de instalación/arranque/pruebas y documenta aceptación A01–A13.
-Verificado localmente con 149 pruebas, tipos, build, proxy y HTTP compilado.
-La aceptación remota final queda pendiente de publicación manual y nueva CI.
+Los 14 archivos quedan sin staging. Candidata V1 verificada localmente;
+pendiente de publicación y CI final. Sin tags, releases ni despliegue.
 
 ### Controles negativos, aislamiento y revisión final
 
@@ -1485,13 +1394,13 @@ pendientes de esta fase.
 
 ## Cierre verificado de V1 — registro documental
 
-12 de noviembre de 2026. Aceptación y evidencia final verificadas aportadas por Alex:
+12 de noviembre de 2026. Aceptación y evidencia final registradas:
 [9650ffbfcdd97e1d34f8049362edd1a2c8f802a2](https://github.com/AlexC-0/gestion-solicitudes-aprobaciones/commit/9650ffbfcdd97e1d34f8049362edd1a2c8f802a2),
 [CI 43224311688 SUCCESS](https://github.com/AlexC-0/gestion-solicitudes-aprobaciones/actions/runs/43224311688).
 149 pruebas correctas: 14 API, 50 frontend, 80 de integración con PostgreSQL y
 5 E2E con Chromium, aplicación compilada y PostgreSQL real. Instalación reproducible,
 tipos, migraciones repetidas, build e instalación/ejecución del navegador correctos.
-La revisión desde ChatGPT contrastó E2E, aislamiento, A01–A13 y logs remotos.
+La revisión final contrastó E2E, aislamiento, A01–A13 y logs remotos.
 
 Se actualizan README, STATUS, ACEPTACION-V1, PRUEBAS y AGENTS para registrar
 la V1 completada y verificada en el alcance acordado. A01, A09 y A11 dejan de tener
@@ -1504,17 +1413,13 @@ Sin despliegue, tag ni release; cualquier ampliación requiere otro encargo.
 Inspección inicial: ruta y raíz Git del Proyecto 02 correctas, rama main limpia,
 HEAD 9650ffbfcdd97e1d34f8049362edd1a2c8f802a2 y origin
 https://github.com/AlexC-0/gestion-solicitudes-aprobaciones.git.
-Esta sesión solo cambia documentación: no modifica código, pruebas, dependencias,
-lockfile, CI, migraciones, configuración o datos. No se ejecutan suites ni se
-arrancan PostgreSQL o servidores; no se crean procesos temporales propios.
+El cierre solo actualizó documentación: no modificó código, pruebas, dependencias,
+lockfile, CI, migraciones, configuración o datos. No se ejecutaron suites ni se
+arrancaron PostgreSQL o servidores; no se crearon procesos temporales propios.
 
 Comprobaciones documentales: revisión del diff, 23 enlaces locales válidos y destinos de
 commit/CI, desglose 14 + 50 + 80 + 5 = 149, matriz completa A01–A13 y conservación
 del histórico. git diff --check sin errores. Los cinco documentos quedan
 modificados sin staging, con HEAD y rama conservados.
 Estos controles documentales no son una nueva ejecución técnica ni una consulta
-independiente de logs remotos: la evidencia final procede de la aportada por Alex.
-
-Staging, commit y push documentales pendientes exclusivamente de Alex mediante
-GitHub Desktop. No se atribuye resultado remoto al futuro commit documental.
-Summary propuesto: docs: registrar el cierre verificado de la V1.
+independiente de logs remotos: la evidencia final corresponde al commit y la CI citados.

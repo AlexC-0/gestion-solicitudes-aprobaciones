@@ -21,8 +21,7 @@ acordado**, sobre el commit
 y su [CI 43224311688 SUCCESS](https://github.com/AlexC-0/gestion-solicitudes-aprobaciones/actions/runs/43224311688).
 149 pruebas correctas: 14 API, 50 frontend, 80 de integración con PostgreSQL y
 5 E2E con Chromium sobre aplicación compilada y PostgreSQL real.
-La aceptación y la evidencia remota verificadas fueron aportadas por Alex;
-estos resultados corresponden a ese commit, no a la actualización documental posterior.
+Estos resultados corresponden a ese commit, no a las actualizaciones documentales posteriores.
 Sin despliegue, tag ni release. Las nuevas funcionalidades o ampliaciones requieren
 otro encargo.
 
@@ -194,4 +193,3 @@ en el entorno existente. No cierres procesos ajenos para liberar puertos.
 Los tres avisos moderados transitivos de node-pg-migrate/glob/minimatch siguen
 documentados en PRUEBAS/STATUS; no se aplicó audit fix --force. No se versionan
 dependencias, compilados, .env, credenciales, informes, cookies ni estados del navegador.
-Staging, commits y push corresponden exclusivamente a Alex desde GitHub Desktop.

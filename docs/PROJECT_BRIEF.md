@@ -106,9 +106,10 @@ concretarán antes de implementar.
 - Errores coherentes, sin detalles internos; 404 fuera del ámbito visible.
 - Escrituras sin reintentos automáticos, también desde el frontend.
 
-## Criterios de aceptación futuros
+## Criterios de aceptación
 
-Todos están pendientes de implementación y comprobación.
+Requisitos definidos antes de la implementación. Su verificación y los límites
+de la V1 aceptada se recogen en [ACEPTACION-V1](ACEPTACION-V1.md).
 
 | ID | Evidencia esperada |
 | --- | --- |
@@ -131,5 +132,4 @@ Todos están pendientes de implementación y comprobación.
 Sin registro público, recuperación de contraseña por correo, administración de
 usuarios, adjuntos, notificaciones, múltiples organizaciones, aprobaciones
 encadenadas, reasignaciones, integraciones externas ni despliegue. Sin importación
-CSV ni otras funcionalidades o implementación del Proyecto 01. No se implementa
-la aplicación ni se prepara infraestructura durante esta sesión documental.
+CSV ni otras funcionalidades o implementación del Proyecto 01.

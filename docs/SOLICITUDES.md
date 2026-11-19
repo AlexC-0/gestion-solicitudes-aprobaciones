@@ -103,7 +103,7 @@ recorridos reales en desarrollo/compilado. Resultados efectivos en STATUS.
 ## Fase 06 — acciones y ampliaciones (documentadas antes del código)
 
 La fase 05 está publicada en 7571f83952103dce1f54a3a94755a661b21fb749:
-CI 43207099040 SUCCESS y 88 pruebas según Alex. Las reglas base anteriores se
+CI 43207099040 SUCCESS y 88 pruebas. Las reglas base anteriores se
 conservan salvo las ampliaciones expresas de este apartado. La resolución se amplía en fase 07, más abajo.
 
 ### Acciones y errores
@@ -174,7 +174,7 @@ efectivos y límites de HTTP/Chrome se registrarán en STATUS.
 ## Fase 07 — aprobación y rechazo (contrato previo al código)
 
 Fase 06 publicada en f1a10a764d72c6622ccc910b247152ad36b2ec66, CI 43210342557
-SUCCESS y 115 pruebas según Alex. La nueva fase necesita publicación/CI propias.
+SUCCESS y 115 pruebas. Ese resultado acredita únicamente la fase 06.
 
 POST /api/solicitudes/:id/aprobar requiere JSON {} o { comentario: string }.
 Comentario opcional de 0–1000 puntos de código tras trim de ECMAScript; omitido

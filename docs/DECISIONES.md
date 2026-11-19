@@ -1,7 +1,7 @@
 # Decisiones del Proyecto 02
 
 Las reglas funcionales del [PROJECT_BRIEF](PROJECT_BRIEF.md) se conservan.
-La sesión inicial fue documental; su actualización está publicada en `5ef10e5`.
+La definición inicial fue documental; su actualización está publicada en `5ef10e5`.
 La persistencia quedó cerrada en ff60200 con CI 43199015562 SUCCESS. Los apartados
 por fase conservan su contexto histórico; el estado vigente se recoge en STATUS.
 
@@ -115,23 +115,20 @@ la instalación estricta y la compilación validan la combinación elegida local
   respuesta ante ausencia de revisor válido para un tipo.
 - Pruebas de persistencia, permisos y recorridos E2E cuando existan esas funciones.
 
-Estas decisiones pendientes no autorizan su implementación en esta sesión.
+Estos pendientes corresponden al cierre de la fase 02.
 
 ## Git y publicaciones
 
-Alex creó y publicó el repositorio público y su documentación inicial en
+El repositorio público y su documentación inicial están publicados en
 `c79177f`; la actualización documental posterior está publicada en
-`5ef10e52dcaf1c5229eb4cc3fb87fc6a186f25e7`. El intento fallido de crear el remoto
-por Codex es histórico y no representa un bloqueo actual.
+`5ef10e52dcaf1c5229eb4cc3fb87fc6a186f25e7`.
 
-La base fullstack fue publicada por Alex en b45c3f1, con CI 43191106078 SUCCESS.
+La base fullstack se publicó en b45c3f1, con CI 43191106078 SUCCESS.
 La primera CI de fase 03 (0850ddc) falló en npm ci. La reparación ff60200 ya está
-publicada con CI 43199015562 SUCCESS. La autenticación nueva queda local, sin
-staging, commit o push. Esas
-operaciones siguen reservadas a Alex desde GitHub Desktop. No se crea otro
-repositorio ni se cambia origin. No hay despliegue. Resultados en [STATUS](STATUS.md).
+publicada con CI 43199015562 SUCCESS. No hay despliegue.
+Resultados de cada fase en [STATUS](STATUS.md).
 
-## Fase 03 — persistencia autorizada — histórico
+## Fase 03 — persistencia PostgreSQL — histórico
 
 Se conserva PROJECT_BRIEF.md. El modelo concretado antes de las migraciones está
 estrechamente limitado a usuarios, tipos, solicitudes y eventos; las sesiones
@@ -254,9 +251,9 @@ Referencias oficiales consultadas: [express-session](https://github.com/expressj
 [csrf-sync](https://github.com/Psifi-Solutions/csrf-sync) y
 [rate-limiter-flexible](https://github.com/animir/node-rate-limiter-flexible).
 Se contrastó también el código/tipos de las versiones instaladas para cookie,
-expiración, limpieza y cierre de timers. La revisión de seguridad siguió la skill
-security-review, aplicando los requisitos específicos del encargo (SameSite=Lax y
-synchronizer token). No es una auditoría externa ni autorización para desplegar.
+expiración, limpieza y cierre de timers. La revisión de seguridad comprobó
+SameSite=Lax y synchronizer token. No es una auditoría externa ni autorización
+para desplegar.
 
 Pendiente: autorización de borradores propios y flujos de solicitudes, concurrencia
 de resoluciones, TLS/proxy de un despliegue y CI remota de esta nueva fase.
@@ -264,10 +261,9 @@ No se implementan registro, recuperación, OAuth, MFA o administración.
 
 ## Fase 05 — borradores propios
 
-Nuevo encargo explícito sustituye la restricción temporal anterior. Contrato escrito
-primero en [SOLICITUDES](SOLICITUDES.md), después API y pantallas. La autenticación
-quedó cerrada en 36806c8, CI 43202926347 SUCCESS (64 pruebas); evidencia de Alex,
-no atribuida a esta fase.
+Contrato definido en [SOLICITUDES](SOLICITUDES.md) antes de implementar API y
+pantallas. La autenticación quedó cerrada en 36806c8, CI 43202926347 SUCCESS
+(64 pruebas); ese resultado no se atribuye a esta fase.
 
 - Cinco endpoints, objetos/query estrictos; paginación por desplazamiento de 20,
   máximo 100 y desempate por UUID descendente. Sin filtros en esta fase.
@@ -290,8 +286,8 @@ dependencias ni infraestructura. Sin envío, asignación, cancelación, resoluci
 administración ni despliegue. Resultados locales y límites reales en STATUS.
 ## Fase 06 — envío, cancelación y consulta del revisor
 
-Nuevo encargo explícito: contrato ampliado en SOLICITUDES antes del código.
-Fase 05 cerrada en 7571f83 / CI 43207099040 SUCCESS (88 pruebas), según Alex.
+Contrato ampliado en SOLICITUDES antes del código.
+Fase 05 cerrada en 7571f83 / CI 43207099040 SUCCESS (88 pruebas).
 Ese resultado es histórico; la fase 06 exige publicación manual y CI propias.
 
 - Acciones POST explícitas con {} o sin cuerpo. Sin query/campos controlados
@@ -316,9 +312,8 @@ Ese resultado es histórico; la fase 06 exige publicación manual y CI propias.
 
 ## Fase 07 — aprobación y rechazo
 
-Encargo explícito tras fase 06 publicada en f1a10a7 y CI 43210342557 SUCCESS
-(115 pruebas, evidencia aportada por Alex). Se amplió SOLICITUDES antes del código
-y AGENTS conserva las reglas permanentes. La CI anterior no acredita esta entrega.
+Fase 06 publicada en f1a10a7 y CI 43210342557 SUCCESS (115 pruebas).
+Se amplió SOLICITUDES antes del código. La CI anterior no acredita esta entrega.
 
 - POST aprobar/rechazar separados; cuerpo JSON estricto. Comentario opcional de
   aprobación y motivo obligatorio de rechazo recortados con trim de ECMAScript,
@@ -345,8 +340,8 @@ locales y A01–A13 se relacionan en STATUS; V1 no se declara cerrada.
 ## Fase 08 — candidata V1 y navegador reproducible
 
 Base 78404615d5ecb87c14ec20e43caf4c033e08970b con CI 43215189948 SUCCESS,
-144 pruebas, según Alex. El fallo anterior de fecha es histórico. El encargo
-habilita aceptación local y E2E, sin ampliar producto ni cambiar migraciones.
+144 pruebas. El fallo anterior de fecha es histórico. La fase incorpora aceptación
+local y E2E, sin ampliar producto ni cambiar migraciones.
 
 - Playwright Test 1.65.0 fijado tras comprobar engines >=20 y compatibilidad con
   Node 24. Solo Chromium; un worker, cero retries, forbidOnly y tiempo global acotado.

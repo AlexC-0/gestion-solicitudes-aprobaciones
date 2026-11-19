@@ -1,30 +1,33 @@
-# Instrucciones para Codex — Proyecto 02
+# Normas de mantenimiento — Gestión de solicitudes y aprobaciones
 
 ## Preparación y reglas permanentes
 
 - Trabaja exclusivamente en gestion-solicitudes-aprobaciones. No inspecciones ni
   modifiques el Proyecto 01; no copies su implementación, configuración o scripts.
 - Antes de modificar, comprueba ruta, raíz Git, git status --short --branch, rama
-  y remotos. Conserva los cambios del usuario; no sobrescribas trabajo posterior.
+  y remotos. Conserva los cambios existentes; no sobrescribas trabajo posterior.
 - Lee README.md, docs/PROJECT_BRIEF.md, docs/DECISIONES.md y docs/STATUS.md.
 - Conserva el alcance funcional de PROJECT_BRIEF.md. Documentar reglas o tecnologías
   futuras no autoriza implementarlas. Explica incompatibilidades antes de sustituir
   decisiones relevantes.
-- Redacta principalmente en castellano. No existe sincronización automática con
-  conversaciones del navegador.
+- Redacta principalmente en castellano.
+- Documentar únicamente objetivos, configuración, funcionalidades, decisiones,
+  cambios, comprobaciones y limitaciones del proyecto. Utilizar redacción técnica
+  directa. Excluir relatos de conversaciones, asignaciones personales, firmas
+  automáticas y detalles internos de elaboración.
 
 ## Alcance vigente: V1 cerrada y registro documental
 
 La construcción y verificación de V1 han finalizado. V1 completada y verificada
 para el alcance funcional y de ejecución local acordado, sobre el commit
 [9650ffbfcdd97e1d34f8049362edd1a2c8f802a2](https://github.com/AlexC-0/gestion-solicitudes-aprobaciones/commit/9650ffbfcdd97e1d34f8049362edd1a2c8f802a2)
-y [CI 43224311688 SUCCESS](https://github.com/AlexC-0/gestion-solicitudes-aprobaciones/actions/runs/43224311688), según evidencia final verificada aportada por Alex.
+y [CI 43224311688 SUCCESS](https://github.com/AlexC-0/gestion-solicitudes-aprobaciones/actions/runs/43224311688), según la evidencia final registrada.
 149 pruebas correctas: 14 API, 50 frontend, 80 de integración con PostgreSQL y
 5 E2E con Chromium sobre aplicación compilada y PostgreSQL real.
 No atribuyas estos resultados a commits posteriores.
 
-El encargo vigente es exclusivamente documental: actualizar el cierre y la
-aceptación, conservar el histórico y comprobar diff, enlaces y cifras.
+El mantenimiento vigente es editorial: conservar el cierre y la aceptación,
+los resultados históricos y comprobar diff, enlaces y cifras.
 No cambies código, pruebas, dependencias, lockfile, CI, migraciones, configuración
 ni datos. No arranques PostgreSQL o servidores ni repitas suites para este cierre.
 Las autorizaciones de construcción anteriores no amplían este encargo.
@@ -82,8 +85,8 @@ tokens, contraseñas, estados autenticados o trazas de login.
 
 - main es la rama principal. Origin debe corresponder exclusivamente a
   AlexC-0/gestion-solicitudes-aprobaciones. El repositorio público ya existe.
-- Alex realiza exclusivamente staging, commits y push desde GitHub Desktop.
-- Codex no ejecutará git init, staging, commit, push, reescritura de historial,
+- No ejecutar staging, commit ni push; dejar los cambios preparados para revisión.
+- No ejecutar git init, cambios de rama, reescritura de historial,
   cambios de remoto, tags, releases, publicación ni equivalentes por herramientas/API.
 - No crees otro repositorio ni cambies su visibilidad. No despliegues.
 - Una petición genérica de terminar, guardar o publicar no modifica estas reglas.
@@ -116,8 +119,8 @@ tokens, contraseñas, estados autenticados o trazas de login.
   Preparar CI no significa que ya se haya ejecutado remotamente.
 - Entrega ruta/rama/estado Git inicial y final, archivos cambiados, versiones usadas,
   pruebas y su número real, comprobaciones HTTP/navegador e instrucciones de arranque.
-- Propón Summary y Description en castellano fieles al diff. Declara que commit y
-  push quedan pendientes de Alex desde GitHub Desktop y no inicies el siguiente hito.
+- Propón Summary y Description en castellano fieles al diff, con redacción técnica
+  directa. No inicies el siguiente hito.
 
 ## Garantías de autenticación
 

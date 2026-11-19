@@ -1,8 +1,9 @@
 # Autenticación — contrato previo a la implementación
 
 Fase 04: acceso real entre React y Express. La persistencia quedó publicada en
-ff60200f8dbbafbcb10acea2f2293c4fd8584899 con CI 43199015562 SUCCESS, según evidencia
-aportada por Alex. Esta fase es nueva y requerirá su propia publicación y CI.
+ff60200f8dbbafbcb10acea2f2293c4fd8584899 con CI 43199015562 SUCCESS.
+Ese resultado corresponde a persistencia; la evidencia de autenticación se
+registra por separado en [STATUS](STATUS.md).
 
 ## HTTP y estados
 

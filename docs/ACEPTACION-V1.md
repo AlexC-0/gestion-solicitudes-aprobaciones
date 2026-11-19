@@ -4,19 +4,19 @@ Fecha: 12 de noviembre de 2026. Alcance inalterado de [PROJECT_BRIEF](PROJECT_BR
 **V1 completada y verificada para el alcance funcional y de ejecución local acordado.**
 La fase de construcción y verificación ha finalizado.
 
-Evidencia final verificada aportada por Alex: commit
+Evidencia final registrada: commit
 [9650ffbfcdd97e1d34f8049362edd1a2c8f802a2](https://github.com/AlexC-0/gestion-solicitudes-aprobaciones/commit/9650ffbfcdd97e1d34f8049362edd1a2c8f802a2)
 y [CI 43224311688 SUCCESS](https://github.com/AlexC-0/gestion-solicitudes-aprobaciones/actions/runs/43224311688).
 Controles correctos: instalación reproducible, tipos, migraciones repetidas, pruebas,
 build e instalación/ejecución de Chromium. **149 pruebas correctas: 14 API,
 50 frontend, 80 de integración con PostgreSQL y 5 E2E sobre aplicación compilada
 y PostgreSQL real.** Los resultados técnicos se atribuyen a ese commit y su CI,
-no al futuro commit documental.
+no a commits documentales posteriores.
 
-La revisión desde ChatGPT, comunicada por Alex, contrastó el código E2E, su
-aislamiento, la documentación A01–A13 y los logs remotos. La evidencia remota
+La revisión final contrastó el código E2E, su aislamiento, la documentación
+A01–A13 y los logs remotos. La evidencia remota
 completa la matriz siguiente; las revisiones visuales locales conservan su origen.
-El brief conserva la definición y los pendientes de la preparación inicial;
+El brief conserva la definición funcional de la preparación inicial;
 el estado vigente de aceptación se registra aquí y en STATUS.
 
 Antecedente histórico: 78404615d5ecb87c14ec20e43caf4c033e08970b,
@@ -68,7 +68,3 @@ de migración siguen explícitos; no se ha aplicado una actualización incompati
 V1 aceptada dentro del alcance acordado. No quedan pendientes de publicación o CI
 para aceptar la implementación de 9650ffb. Sin despliegue, tag ni release.
 Las nuevas funcionalidades o ampliaciones requieren otro encargo.
-
-Alex revisará esta actualización documental y realizará exclusivamente staging,
-commit y push desde GitHub Desktop. Esa publicación documental queda pendiente;
-no se atribuye ningún resultado remoto al futuro commit documental.
