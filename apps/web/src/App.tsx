@@ -12,7 +12,6 @@ function Home() {
   return (
     <section className="connection" aria-labelledby="connection-title">
       <div className="section-heading">
-        <span className="section-number" aria-hidden="true">01</span>
         <h2 id="connection-title">Estado de la conexión</h2>
       </div>
       <p className={`connection-status ${state}`} role="status" aria-live="polite">
@@ -48,7 +47,6 @@ export function App() {
       <a className="skip-link" href="#contenido">Saltar al contenido</a>
       <div className="page-shell">
         <header className="project-header">
-          <p className="eyebrow">CHAMBA DIARIA <span aria-hidden="true">/</span> PROYECTO 02</p>
           <nav aria-label="Principal"><Link to="/">Inicio</Link><Link to="/cuenta">Mi cuenta</Link></nav>
         </header>
         <main id="contenido" tabIndex={-1}>
@@ -72,7 +70,6 @@ export function App() {
           </Routes>
           <p className="scope-note">Los solicitantes gestionan sus solicitudes y los revisores asignados pueden aprobarlas o rechazarlas.</p>
         </main>
-        <footer>CHAMBA DIARIA · Aprender construyendo</footer>
       </div>
     </>
   );

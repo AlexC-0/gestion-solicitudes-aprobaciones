@@ -9,8 +9,8 @@ try {
   await client.connect();
   const password = escapeLiteral(process.env.CI_DATABASE_PASSWORD);
   for (const [role, database] of [
-    ['p02_ci_dev', 'gestion_solicitudes_aprobaciones'],
-    ['p02_ci_test', 'gestion_solicitudes_aprobaciones_test'],
+    ['solicitudes_ci_dev', 'gestion_solicitudes_aprobaciones'],
+    ['solicitudes_ci_test', 'gestion_solicitudes_aprobaciones_test'],
   ]) {
     await client.query(`CREATE ROLE ${role} LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOREPLICATION PASSWORD ${password}`);
     await client.query(`CREATE DATABASE ${database} OWNER ${role}`);

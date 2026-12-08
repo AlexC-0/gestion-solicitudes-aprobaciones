@@ -1,6 +1,6 @@
 # Gestión de solicitudes y aprobaciones
 
-Proyecto 02 de CHAMBA DIARIA: aplicación interna para solicitudes de material,
+Aplicación interna para solicitudes de material,
 software y formación, con usuarios ficticios y roles separados.
 
 El solicitante crea y edita borradores propios, los envía y puede cancelarlos.
@@ -31,11 +31,8 @@ Node.js 24 (>=24.13.0 y <25). Todas las operaciones npm usan 11.19.1 mediante
 npx, sin modificar npm global. Un único package-lock.json para raíz y workspaces.
 Playwright Test 1.65.0 requiere Node >=20 y se ejecuta con Node 24.
 
-Los comandos siguientes parten de:
-
-~~~powershell
-cd C:\Users\kaosk\source\repos\gestion-solicitudes-aprobaciones
-~~~
+Ejecuta los comandos siguientes desde la raíz de la copia clonada del repositorio,
+el directorio que contiene package.json y los workspaces apps/api y apps/web.
 
 ## Primera preparación de un entorno nuevo — Windows
 
@@ -71,7 +68,7 @@ usando .env.example como referencia y continúa con auth:configure, check, migra
 y seed. No apuntes pruebas a desarrollo: se exige el nombre exacto
 gestion_solicitudes_aprobaciones_test.
 
-La fase 08 verificó npm ci y migraciones repetidas sobre esquemas vacíos propios;
+La verificación final de V1 comprobó npm ci y migraciones repetidas sobre esquemas vacíos propios;
 no repitió la instalación del cluster desde cero ni regeneró credenciales.
 
 ## Entorno ya preparado — desarrollo
@@ -190,6 +187,6 @@ en el entorno existente. No cierres procesos ajenos para liberar puertos.
 - [SOLICITUDES](docs/SOLICITUDES.md), [AUTENTICACION](docs/AUTENTICACION.md),
   [PERSISTENCIA](docs/PERSISTENCIA.md) y [DECISIONES](docs/DECISIONES.md): contratos.
 
-Los tres avisos moderados transitivos de node-pg-migrate/glob/minimatch siguen
-documentados en PRUEBAS/STATUS; no se aplicó audit fix --force. No se versionan
+Los avisos de dependencias se registran por fecha en PRUEBAS/STATUS, separados
+de la aceptación histórica de V1; no se aplicó audit fix --force. No se versionan
 dependencias, compilados, .env, credenciales, informes, cookies ni estados del navegador.

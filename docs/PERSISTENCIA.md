@@ -1,9 +1,9 @@
-# Persistencia del Proyecto 02
+# Persistencia de solicitudes y aprobaciones
 
 ## Diseño fijado antes de escribir las migraciones
 
 PostgreSQL 18, esquema app en desarrollo. Las pruebas crean esquemas nuevos
-p02_test_<UUID sin guiones> exclusivamente en gestion_solicitudes_aprobaciones_test.
+solicitudes_test_<UUID sin guiones> exclusivamente en gestion_solicitudes_aprobaciones_test.
 La aplicación HTTP no necesita una conexión para servir health o el frontend.
 
 | Tabla | Claves y contenido |
@@ -15,7 +15,7 @@ La aplicación HTTP no necesita una conexión para servir health o el frontend.
 
 Todas las fechas son timestamptz. UUID se genera con gen_random_uuid() de PostgreSQL;
 los datos iniciales usan UUID estables. No hay cascadas de borrado. Los tipos serán
-material, software y formacion, con nombres castellanos. La fase 03 no creó sesiones; fase 04 añade la tabla del adaptador descrita al final.
+material, software y formacion, con nombres castellanos. La migración inicial creó las tablas de negocio; la migración de autenticación añadió sesiones, descrita al final.
 
 ## Integridad SQL
 
@@ -33,7 +33,7 @@ material, software y formacion, con nombres castellanos. La fase 03 no creó ses
 - Historial: creación NULL → borrador; envío borrador → pendiente; aprobación/rechazo
   pendiente → terminal; cancelación desde borrador o pendiente. Rechazo exige motivo
   de 10–1000 caracteres; aprobación admite comentario opcional hasta 1000.
-  Creación/envío/cancelación no incluyen comentario en esta fase.
+  Creación/envío/cancelación no incluyen comentario en esta implementación.
 - FK para todos los vínculos, sin CHECK con consultas a otras tablas y sin triggers.
 - Índices compuestos por autor/creación/UUID, responsable/creación/UUID (no nulos),
   estado/creación/UUID y solicitud/ID de evento. Cubren listados previstos y orden
@@ -48,7 +48,7 @@ terminales, texto plano sin HTML, creación del evento junto a cada cambio y res
 que el estado almacenado en solicitudes coincida con su historial. Tampoco impide
 por sí sola editar/borrar eventos mediante SQL autorizado.
 
-En las pruebas originales de fase 03 solo se comprueba infraestructura, restricciones y transacciones. No se
+En las pruebas originales de persistencia solo se comprueba infraestructura, restricciones y transacciones. No se
 acredita autenticación, autorización ni el flujo funcional completo.
 
 ## Entorno propio y herramientas
@@ -80,22 +80,22 @@ icacls y salida HTTPS a EDB/npm para la primera instalación. Desde la raíz:
 
 ```powershell
 npx --yes --package=npm@11.19.1 npm ci
-npm run db:local -- status
-npm run db:local -- prepare
-npm run db:local -- start
-npm run db:check
-npm run db:migrate
-npm run db:seed
-npm run db:check:test
-npm run db:migrate:test
-npm run test:integration
-npm run db:local -- stop
-npm run db:local -- status
+npx --yes --package=npm@11.19.1 npm run db:local -- status
+npx --yes --package=npm@11.19.1 npm run db:local -- prepare
+npx --yes --package=npm@11.19.1 npm run db:local -- start
+npx --yes --package=npm@11.19.1 npm run db:check
+npx --yes --package=npm@11.19.1 npm run db:migrate
+npx --yes --package=npm@11.19.1 npm run db:seed
+npx --yes --package=npm@11.19.1 npm run db:check:test
+npx --yes --package=npm@11.19.1 npm run db:migrate:test
+npx --yes --package=npm@11.19.1 npm run test:integration
+npx --yes --package=npm@11.19.1 npm run db:local -- stop
+npx --yes --package=npm@11.19.1 npm run db:local -- status
 ```
 
 prepare arranca tras crear el cluster; repetirlo no cambia datos ni contraseñas.
 start y stop son repetibles. Si todavía no está preparado y 55433 está ocupado,
-puede elegirse `npm run db:local -- prepare --port=55434`. No se detiene al ocupante.
+puede elegirse `npx --yes --package=npm@11.19.1 npm run db:local -- prepare --port=55434`. No se detiene al ocupante.
 Si ya existe .env, datos o una preparación incompleta, el comando conserva todo y
 pide revisar el estado: no borres metadatos ni reinicialices para sortear el aviso.
 Una interrupción de preparación requiere diagnóstico; no hay reset automático.
@@ -139,8 +139,8 @@ Un conflicto aborta toda la transacción; no modifica o borra filas existentes.
 Si se pierde el archivo privado teniendo usuarios, se detiene en lugar de regenerarlo.
 El bloqueo de tablas serializa seeds; no es una solución de concurrencia de solicitudes.
 
-La fase 03 aportó 15 pruebas sin base: 10 API y 5 frontend, conservadas en fase 04.
-Las 16 pruebas originales de persistencia y las nuevas de autenticación crean esquemas p02_test_<UUID> propios,
+La persistencia aportó 15 pruebas sin base: 10 API y 5 frontend, conservadas en autenticación.
+Las 16 pruebas originales de persistencia y las nuevas de autenticación crean esquemas solicitudes_test_<UUID> propios,
 conectadas como p02_test. Se consulta current_database antes de preparación/limpieza;
 solo se elimina el esquema cuya creación confirmó esa ejecución. El app de prueba
 creado por db:migrate:test se conserva. DATABASE_URL se requiere además para probar
@@ -178,7 +178,7 @@ no se regeneran datos ni credenciales. Las instrucciones prepare anteriores se
 reservan para la primera preparación de una copia nueva. El arreglo del lockfile
 no altera esquema, migraciones, seed ni garantías de aislamiento.
 
-## Sesiones — migración de fase 04
+## Sesiones — migración de autenticación
 
 202611120002_sessions.sql añade sesiones(sid varchar PRIMARY KEY, sess json NOT NULL,
 expire timestamp(6) NOT NULL), con índice expire. La representación de expire sin
@@ -203,10 +203,10 @@ SESSION_SECRET estable y orígenes se añaden a .env mediante auth:configure sin
 sobrescribir variables. Solo server.ts carga ese archivo; no se transmite a Vite.
 Consúltese [AUTENTICACION](AUTENTICACION.md) para contrato y expiración.
 
-La persistencia quedó cerrada en ff60200/CI 43199015562 SUCCESS. Esta nueva migración
-y su autenticación aún requieren publicación manual y CI de su propio commit.
+La persistencia quedó cerrada en ff60200/CI 43199015562 SUCCESS. La migración de
+sesiones y su autenticación se verificaron en 36806c8/CI 43202926347 SUCCESS.
 
-## Fase 05 — operaciones de borrador
+## Operaciones de borrador
 
 No se cambia ni añade ninguna migración: las tablas, FKs e índices existentes
 cubren el contrato de [SOLICITUDES](SOLICITUDES.md). INSERT de solicitud y evento
@@ -220,9 +220,9 @@ filas/total en una sentencia y conserva orden creada_en DESC, id DESC.
 Integración añade esquemas propios _test y fallos controlados de evento/tablas,
 sin tocar app. El recorrido de navegador crea borradores ficticios de desarrollo
 que se conservan; no se limpian datos de procedencia ajena.
-La migración de sesiones de fase 04 quedó publicada en 36806c8, CI 43202926347
+La migración de sesiones de autenticación quedó publicada en 36806c8, CI 43202926347
 SUCCESS; las referencias anteriores a publicación pendiente son históricas.
-## Fase 06 — transición y lectura coherentes
+## Transición y lectura coherentes
 
 Se conservan ambas migraciones publicadas; el esquema e índices existentes cubren
 envío/cancelación y filtro. Solicitud/evento se confirman en transaction con el
@@ -243,7 +243,7 @@ No cuentan bloqueos ajenos ni llaman «concurrentes» a peticiones secuenciales.
 Los esquemas aleatorios propios _test se eliminan con la protección existente de
 current_database. Los datos app y las credenciales se conservan.
 
-## Fase 07 — resolución terminal
+## Resolución terminal
 
 Aprobar y rechazar reutilizan el esquema publicado. Bloquean la fila por id,
 responsable guardado, rol revisor, envío no nulo y estado distinto de borrador;
@@ -258,9 +258,24 @@ Las decisiones y la cancelación compiten por el mismo bloqueo: una terminal,
 un evento y comentario de la ganadora; las restantes reciben 409.
 La lectura de expediente e historial conserva una sola instantánea SQL.
 
-La integración de esta fase comprueba doble aprobación, doble rechazo,
+La integración de esta implementación comprueba doble aprobación, doble rechazo,
 aprobación/rechazo y ambas resoluciones/cancelación en ambos órdenes relevantes,
 con esperas reales identificadas por pg_blocking_pids desde la conexión propia.
 Son 80 pruebas de integración en total, incluidas las anteriores. Cada ejecución
 verifica current_database antes de crear/eliminar su esquema nuevo en _test.
 No se ejecutaron prepare, reset, initdb, seed ni nuevas migraciones.
+
+## Compatibilidad de identificadores
+
+Los roles persistidos p02_admin, p02_dev y p02_test se conservan junto con las URLs,
+credenciales, propietarios y reglas de acceso de las instalaciones existentes.
+El script de preparación y .env.example mantienen esos nombres de forma coherente.
+Un cambio requiere una operación específica sobre roles, permisos y configuración;
+no se resuelve reinicializando el cluster ni ejecutando migraciones de negocio.
+
+Los roles solicitudes_ci_admin, solicitudes_ci_dev y solicitudes_ci_test son
+efímeros y exclusivos del runner. Los esquemas solicitudes_test_<32 hexadecimales>
+son nuevos y desechables: se valida el nombre completo y current_database antes
+de preparar o limpiar. Solo se elimina el esquema cuya creación confirmó la
+ejecución actual. Los recuentos históricos de STATUS conservan el prefijo usado
+en aquellas verificaciones; no autorizan la limpieza de esquemas antiguos.

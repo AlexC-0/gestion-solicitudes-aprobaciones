@@ -52,7 +52,7 @@ async function prepare(){
  const archive=join(local,'postgresql.zip');
  if(!existsSync(archive)){const response=await fetch(source);if(!response.ok)throw new SetupError('No se pudo descargar PostgreSQL de EDB.');await pipeline(Readable.fromWeb(response.body),createWriteStream(archive,{flags:'wx'}));}
  if(!existsSync(join(bin,'initdb.exe'))){
-  execFileSync('powershell.exe',['-NoProfile','-NonInteractive','-Command','Expand-Archive -LiteralPath $env:P02_ARCHIVE -DestinationPath $env:P02_BIN'],{windowsHide:true,stdio:'ignore',env:{...process.env,P02_ARCHIVE:archive,P02_BIN:join(local,'binaries')}});
+  execFileSync('powershell.exe',['-NoProfile','-NonInteractive','-Command','Expand-Archive -LiteralPath $env:POSTGRES_ARCHIVE -DestinationPath $env:POSTGRES_BIN'],{windowsHide:true,stdio:'ignore',env:{...process.env,POSTGRES_ARCHIVE:archive,POSTGRES_BIN:join(local,'binaries')}});
  }
  const version=run('postgres',['--version']);if(!version.includes('18.6'))throw new SetupError('Versión PostgreSQL inesperada.');
  const hash=createHash('sha256');for await(const chunk of createReadStream(archive))hash.update(chunk);

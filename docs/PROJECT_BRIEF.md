@@ -1,4 +1,4 @@
-# Proyecto 02 — Definición funcional
+# Definición funcional de solicitudes y aprobaciones
 
 ## Problema y objetivo
 
@@ -132,4 +132,4 @@ de la V1 aceptada se recogen en [ACEPTACION-V1](ACEPTACION-V1.md).
 Sin registro público, recuperación de contraseña por correo, administración de
 usuarios, adjuntos, notificaciones, múltiples organizaciones, aprobaciones
 encadenadas, reasignaciones, integraciones externas ni despliegue. Sin importación
-CSV ni otras funcionalidades o implementación del Proyecto 01.
+CSV ni funcionalidades de otros productos.

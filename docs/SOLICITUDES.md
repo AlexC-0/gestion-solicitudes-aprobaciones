@@ -1,6 +1,6 @@
-# Solicitudes — contrato vigente, fase 07
+# Solicitudes — contrato vigente
 
-Contrato base escrito en fase 05 y ampliado antes del código de fases 06 y 07.
+Contrato de borradores, envío, cancelación y resolución definido antes de su implementación.
 Alcance vigente: borradores propios, envío con asignación por tipo, cancelación
 por autor y bandeja del revisor con aprobación/rechazo de pendientes asignadas.
 
@@ -30,7 +30,7 @@ total: lista vacía; cero resultados: paginas=0. Una misma consulta SQL obtiene
 lista y total bajo la misma instantánea. Nuevas inserciones entre peticiones
 pueden desplazar páginas; no se promete una instantánea entre peticiones.
 Filtro estado opcional: borrador, pendiente, aprobada, rechazada o cancelada;
-se aplica a filas y total sin ampliar el ámbito. Ampliaciones de fases 06 y 07 al final.
+se aplica a filas y total sin ampliar el ámbito. Ampliaciones de envío, cancelación y resolución al final.
 
 solicitud contiene las columnas públicas del modelo: id, autor_id, tipo_codigo,
 titulo, descripcion, estado, responsable_id, creada_en, actualizada_en,
@@ -59,7 +59,7 @@ Lecturas aplican el ámbito definitivo: solicitante autor; revisor únicamente
 responsable de una solicitud enviada, nunca borradores ni canceladas sin envío.
 La creación siempre produce borrador; el envío lo hace visible al responsable.
 El mismo predicado protege listado/detalle y la bandeja de consulta del revisor.
-Solo el revisor asignado resuelve pendientes mediante aprobar/rechazar; véase fase 07.
+Solo el revisor asignado resuelve pendientes mediante aprobar/rechazar; véase aprobación y rechazo.
 Edición busca por id y autor con rol solicitante: ajeno/inexistente/revisor 404.
 Propia fuera de borrador: 409. No se revela existencia ajena.
 
@@ -100,11 +100,11 @@ Se comprueban permisos, límites Unicode, rollback, concurrencia, sesión,
 paginación y errores con PostgreSQL en esquemas propios _test; componentes y
 recorridos reales en desarrollo/compilado. Resultados efectivos en STATUS.
 
-## Fase 06 — acciones y ampliaciones (documentadas antes del código)
+## Envío y cancelación
 
-La fase 05 está publicada en 7571f83952103dce1f54a3a94755a661b21fb749:
+La implementación de borradores propios está publicada en 7571f83952103dce1f54a3a94755a661b21fb749:
 CI 43207099040 SUCCESS y 88 pruebas. Las reglas base anteriores se
-conservan salvo las ampliaciones expresas de este apartado. La resolución se amplía en fase 07, más abajo.
+conservan salvo las ampliaciones expresas de este apartado. La resolución se amplía en aprobación y rechazo, más abajo.
 
 ### Acciones y errores
 
@@ -163,18 +163,18 @@ consultar las demás asignadas. Cambiar filtro vuelve a página 1 y paginar lo c
 Claves private + usuario + generación + página/filtro; misma API y detalle.
 
 Detalle propio: Enviar borrador y Cancelar solicitud según estado; cancelar exige
-confirmación explícita que advierte que no se puede reabrir. El revisor consulta y, desde fase 07, resuelve pendientes asignadas.
+confirmación explícita que advierte que no se puede reabrir. El revisor consulta y resuelve pendientes asignadas.
 Historial con nombres legibles de creación/envío/cancelación, actor, fecha y estados.
 Acción correcta invalida detalle/listas y muestra confirmación específica. 409
 permite actualizar detalle; fallo de red reconoce resultado incierto y permite
-comprobar antes de repetir. Sin reintentos automáticos; se descartan respuestas tardías. Fase 07 añade resolución.
+comprobar antes de repetir. Sin reintentos automáticos; se descartan respuestas tardías.
 Pruebas PostgreSQL demostrarán espera real de bloqueos y rollback; resultados
 efectivos y límites de HTTP/Chrome se registrarán en STATUS.
 
-## Fase 07 — aprobación y rechazo (contrato previo al código)
+## Aprobación y rechazo
 
-Fase 06 publicada en f1a10a764d72c6622ccc910b247152ad36b2ec66, CI 43210342557
-SUCCESS y 115 pruebas. Ese resultado acredita únicamente la fase 06.
+Envío y cancelación publicados en f1a10a764d72c6622ccc910b247152ad36b2ec66, CI 43210342557
+SUCCESS y 115 pruebas. Ese resultado acredita únicamente la implementación de envío y cancelación.
 
 POST /api/solicitudes/:id/aprobar requiere JSON {} o { comentario: string }.
 Comentario opcional de 0–1000 puntos de código tras trim de ECMAScript; omitido
@@ -221,4 +221,4 @@ mientras se procesan, sin reintentos; 409 requiere actualizar detalle y red inci
 advierte que pudo guardarse. Éxito invalida detalle/listas y confirma la decisión.
 Comentario/formulario se eliminan al cambiar sesión, salir, caducar o dejar de ser
 aplicable por cambio de estado; foco con la misma sesión pendiente los conserva.
-Generación/AbortSignal descartan respuestas antiguas. No se declara cerrada V1.
+Generación/AbortSignal descartan respuestas antiguas. La aceptación de V1 se registra en ACEPTACION-V1.

@@ -1,6 +1,6 @@
-# Autenticación — contrato previo a la implementación
+# Autenticación — contrato y compatibilidad
 
-Fase 04: acceso real entre React y Express. La persistencia quedó publicada en
+Acceso real entre React y Express. La persistencia quedó publicada en
 ff60200f8dbbafbcb10acea2f2293c4fd8584899 con CI 43199015562 SUCCESS.
 Ese resultado corresponde a persistencia; la evidencia de autenticación se
 registra por separado en [STATUS](STATUS.md).
@@ -36,6 +36,11 @@ Sin trust proxy. SESSION_SECRET hexadecimal de al menos 32 bytes aleatorios, est
 privado; nunca valor predeterminado. AUTH_ORIGIN_DEV y AUTH_ORIGIN_COMPILED son
 orígenes explícitos; el proceso selecciona uno según --serve-web. SESSION_ALLOW_HTTP
 solo puede activarse para loopback fuera de producción. Backend carga .env; Vite no.
+
+La cookie y el canal BroadcastChannel chamba-auth conservan sus identificadores
+por compatibilidad con las sesiones existentes y las pestañas ya abiertas.
+Renombrarlos requiere una transición explícita de lectura, invalidación y mensajes;
+no se sustituyen durante un cambio de textos o nombres de paquetes privados.
 
 Preautenticación: 15 minutos absolutos. Login regenera el SID y token; autenticación:
 ocho horas absolutas desde login. Cookie y store conservan el vencimiento, sin
@@ -76,9 +81,9 @@ Pruebas HTTP con sesiones PostgreSQL reales, esquemas exclusivos _test, reloj
 inyectable, datos ficticios propios y cierre del store antes de limpiar esquema.
 Comprobar regeneración, persistencia entre aplicaciones, caducidad absoluta, usuario
 eliminado, fallos técnicos, CSRF/origen, límites, cookies, UI/caché y respuestas tardías.
-Recorrido real navegador y HTTP en desarrollo/compilado se documentará con resultados.
-Autenticación identifica al usuario; autorización de solicitudes por rol/relación
-queda para el siguiente hito. Sin registro público, OAuth, MFA o gestión de solicitudes.
+Los recorridos reales de navegador y HTTP se registran por versión en STATUS.
+Autenticación identifica al usuario; la autorización por rol y relación con cada
+solicitud se describe en SOLICITUDES. Sin registro público, OAuth, MFA o administración.
 
 ## Implementación y reproducción verificadas
 
@@ -94,9 +99,9 @@ sesión y el manejador de errores. La factoría de aplicación sigue independien
 arranque y permite inyectar el router. El pool se crea sin abrir conexión al arrancar;
 una caída posterior de PostgreSQL afecta auth, no health ni los archivos estáticos.
 
-En React, AuthClient vive en memoria dentro de /acceso y /cuenta. Las consultas
-privadas futuras deben empezar su queryKey por private. Cancela y elimina esas
-consultas al cambiar sesión, sin eliminar health. La fase 05 conserva caché y formulario
+En React, AuthClient vive en memoria dentro del área autenticada. Las consultas
+privadas deben empezar su queryKey por private. Cancela y elimina esas
+consultas al cambiar sesión, sin eliminar health. La gestión de borradores propios conserva caché y formulario
 cuando la revalidación al foco devuelve la misma identidad, rol y vencimiento. Un contador de generación
 impide que una respuesta atrasada reponga identidad anterior aunque ignore abort.
 El evento changed de BroadcastChannel no contiene identidad, cookies o tokens.
@@ -116,12 +121,12 @@ arrancar otro proceso API con el mismo secreto. Chrome real verificó login por 
 recarga, logout, cambio de cuenta, dos pestañas y error de red en desarrollo y compilado;
 vistas 1280x900/390x844 inspeccionadas. Evidencia completa en [STATUS](STATUS.md).
 
-El hito de borradores está implementado en fase 05; contrato y alcance en [SOLICITUDES](SOLICITUDES.md).
+Los borradores propios están implementados; contrato y alcance en [SOLICITUDES](SOLICITUDES.md).
 
-## Ampliación de fase 05
+## Ampliación de borradores propios
 
-La evidencia remota de fase 04 corresponde a 36806c8 / CI 43202926347 SUCCESS,
-con 64 pruebas; se conserva arriba el relato de implementación como histórico.
+La evidencia remota de autenticación corresponde a 36806c8 / CI 43202926347 SUCCESS,
+con 64 pruebas; se conserva arriba el registro técnico como histórico.
 createPrivateRouter comparte sesión, lifecycle (caducidad/touch fijo), identidad,
 JSON y no-store; las rutas de negocio terminan con handleError. Nunca basta con
 montar sessionMiddleware. Ninguna actividad de borradores renueva el vencimiento.
@@ -135,7 +140,7 @@ Las respuestas tardías tampoco pueden guardar token, navegar ni confirmar en ot
 cuenta. Un 401 leyendo datos u obteniendo CSRF para guardarlos invalida la sesión.
 Los formularios son memoria del componente, desmontada al cambiar generación.
 Sin almacenamiento web ni reintentos automáticos.
-## Ampliación de fase 06
+## Ampliación de envío y cancelación
 
 Enviar/cancelar pasan por el mismo router privado y protectWrite. Conservan
 caducidad absoluta, no-store, CSRF/origen y errores seguros; no modifican identidad
@@ -144,7 +149,7 @@ Filtro de estado forma parte de las claves privadas; la confirmación y respuest
 de una acción se eliminan al cambiar generación. Un resultado tardío no actualiza
 la nueva cuenta. No se añaden reintentos ni almacenamiento web.
 
-## Ampliación de fase 07
+## Ampliación de aprobación y rechazo
 
 Aprobar/rechazar reutilizan createPrivateRouter, protectWrite y handleError:
 sesión vigente, identidad/rol del servidor, caducidad absoluta, CSRF/origen,

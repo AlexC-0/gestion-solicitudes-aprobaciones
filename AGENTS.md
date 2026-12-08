@@ -3,7 +3,7 @@
 ## Preparación y reglas permanentes
 
 - Trabaja exclusivamente en gestion-solicitudes-aprobaciones. No inspecciones ni
-  modifiques el Proyecto 01; no copies su implementación, configuración o scripts.
+  modifiques otros repositorios; no copies su implementación, configuración o scripts.
 - Antes de modificar, comprueba ruta, raíz Git, git status --short --branch, rama
   y remotos. Conserva los cambios existentes; no sobrescribas trabajo posterior.
 - Lee README.md, docs/PROJECT_BRIEF.md, docs/DECISIONES.md y docs/STATUS.md.
@@ -26,16 +26,18 @@ y [CI 43224311688 SUCCESS](https://github.com/AlexC-0/gestion-solicitudes-aproba
 5 E2E con Chromium sobre aplicación compilada y PostgreSQL real.
 No atribuyas estos resultados a commits posteriores.
 
-El mantenimiento vigente es editorial: conservar el cierre y la aceptación,
-los resultados históricos y comprobar diff, enlaces y cifras.
-No cambies código, pruebas, dependencias, lockfile, CI, migraciones, configuración
-ni datos. No arranques PostgreSQL o servidores ni repitas suites para este cierre.
-Las autorizaciones de construcción anteriores no amplían este encargo.
-Nuevas funcionalidades, infraestructura o ampliaciones requieren otro encargo.
+El mantenimiento editorial conserva el cierre, la aceptación y las evidencias
+históricas. Comprende textos de interfaz y documentación e identificadores internos
+compatibles, junto con sus consumidores y las pruebas necesarias. Los cambios de
+nombres de paquetes solo actualizan metadatos del lockfile, sin cambiar versiones.
+Conserva las reglas funcionales, las migraciones publicadas, los datos, las
+credenciales y los identificadores de autenticación utilizados por sesiones activas.
+Los cambios exclusivamente documentales no requieren arrancar servicios ni suites.
+Las nuevas funcionalidades e infraestructura requieren autorización específica.
 
 Límites: Chromium, viewports 1280x900 y 390x844, sin despliegue/TLS real ni auditorías
-exhaustivas. Tres avisos moderados transitivos de tooling de migraciones documentados.
-Sin tags, releases, despliegue ni cambios de CV, LinkedIn o portfolio.
+exhaustivas. Avisos de dependencias documentados por fecha en STATUS y PRUEBAS.
+Sin tags, releases ni despliegue.
 
 ## Garantías técnicas para futuros encargos autorizados
 
@@ -65,8 +67,8 @@ tokens, contraseñas, estados autenticados o trazas de login.
 - Lee docs/PERSISTENCIA.md antes de cambiar esquema, migraciones o seed.
 - Entorno existente: PostgreSQL 18 propio en .local/, roles/bases exclusivos,
   migraciones, pool pg, transacciones, seed ficticio Argon2id e integración real.
-  Su uso futuro debe respetar el alcance del encargo vigente; este cierre no
-  autoriza preparar/arrancar servicios.
+  Para verificar cambios autorizados, arranca únicamente la instancia existente;
+  nunca prepares ni reinicialices el cluster.
 - Usa 127.0.0.1:55433 o un puerto libre explícito, SCRAM y roles ordinarios separados.
   No reinicialices datos, uses trust persistente ni instales un servicio Windows.
 - Antes de preparar/limpiar pruebas, exige TEST_DATABASE_URL y consulta
@@ -79,7 +81,7 @@ tokens, contraseñas, estados autenticados o trazas de login.
 - No implementes registro público, recuperación, OAuth, MFA o administración. No añadas ORM ni servicios externos.
 - No instales herramientas globales ni cambies Node.js o servicios del sistema.
   No cierres procesos ajenos; usa otros puertos si los previstos están ocupados.
-- Cierra los procesos temporales propios. No avances automáticamente al siguiente hito.
+- Cierra los procesos temporales propios. No avances automáticamente a nuevas funcionalidades.
 
 ## Git y publicación manual
 
@@ -120,7 +122,7 @@ tokens, contraseñas, estados autenticados o trazas de login.
 - Entrega ruta/rama/estado Git inicial y final, archivos cambiados, versiones usadas,
   pruebas y su número real, comprobaciones HTTP/navegador e instrucciones de arranque.
 - Propón Summary y Description en castellano fieles al diff, con redacción técnica
-  directa. No inicies el siguiente hito.
+  directa. No inicies una ampliación posterior.
 
 ## Garantías de autenticación
 

@@ -4,7 +4,7 @@ import { assertDatabase, createPool, requireUrl, schemaName, testDatabase } from
 
 export async function withTestSchema<T>(operation: (pool: pg.Pool, schema: string) => Promise<T>, url = requireUrl('TEST_DATABASE_URL')): Promise<T> {
   const control = createPool(url);
-  const schema = schemaName(`p02_test_${randomUUID().replaceAll('-', '')}`);
+  const schema = schemaName(`solicitudes_test_${randomUUID().replaceAll('-', '')}`);
   let created = false;
   let pool: pg.Pool | undefined;
   try {

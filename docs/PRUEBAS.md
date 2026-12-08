@@ -13,7 +13,7 @@ por versión en [STATUS](STATUS.md) y revisión en [ACEPTACION-V1](ACEPTACION-V1
 | run test:integration | PostgreSQL real, aislamiento, autenticación y reglas/concurrencia |
 | run build | API y web compiladas |
 | run e2e:install | Chromium propio de Playwright; Linux/CI añade -- --with-deps |
-| run test:e2e | Cinco recorridos sobre API compilada, web compilada y PostgreSQL real |
+| run test:e2e | Siete casos sobre API compilada, web compilada y PostgreSQL real |
 
 ## Playwright
 
@@ -31,7 +31,7 @@ origen, sesión y permisos son los reales.
 Cada caso:
 
 1. Exige TEST_DATABASE_URL y current_database() igual a
-   gestion_solicitudes_aprobaciones_test antes de crear un esquema p02_test_ nuevo.
+   gestion_solicitudes_aprobaciones_test antes de crear un esquema solicitudes_test_ nuevo.
 2. Migra el esquema vacío con migraciones publicadas y repite migrate comprobando
    cero nuevas. Prepara cuatro usuarios ficticios, contraseñas y secreto aleatorios.
 3. Configura search_path del pool y schema de sesiones explícitamente. No lee
@@ -62,6 +62,8 @@ informes con secretos sin revisar previamente su contenido.
 - Autor cancela en otro contexto mientras el responsable prepara rechazo:
   409 y recuperación del detalle vigente.
 - Logout, navegación atrás y cambio de cuenta sin recuperar datos de la anterior.
+- Identidad de la aplicación, navegación y salida sincronizada entre pestañas,
+  antes y después del acceso, en escritorio y móvil: dos casos adicionales.
 
 No se duplica la matriz completa de permisos/Unicode en navegador. Las carreras
 precisas siguen en integración con pg_blocking_pids; cero esperas fijas en E2E.
@@ -71,7 +73,7 @@ TLS desplegado ni auditoría exhaustiva de accesibilidad.
 
 ## Dependencias
 
-La revisión npm audit mantiene tres avisos moderados: node-pg-migrate → glob
+La revisión histórica de V1 registró tres avisos moderados: node-pg-migrate → glob
 (cancelación AbortSignal) → minimatch (amplificación globparts/DoS).
 node-pg-migrate 9.0.0 requiere glob ~13.0.0; las correcciones señaladas no caben
 en esa línea compatible. npm propone bajar node-pg-migrate a 7.6.1, cambio mayor
@@ -83,6 +85,11 @@ glob del usuario HTTP. Esto acota la exposición, no elimina los avisos.
 npm ci también informa allowScripts de argon2/esbuild; instalación, hashes y build
 se comprueban sin --force ni desactivar scripts. Pendiente revisar una actualización
 compatible cuando exista. La adición de Playwright solo incorpora sus tres paquetes.
+
+La consulta de npm audit del 8 de diciembre de 2026 devuelve tres paquetes
+afectados: cross-spawn crítico, glob moderado y minimatch moderado. Es un resultado
+actual independiente del cierre histórico. Las versiones del lockfile se conservan;
+la corrección de dependencias requiere una revisión específica. Detalle en STATUS.
 
 ## CI y alcance de evidencia
 
@@ -101,7 +108,7 @@ y PostgreSQL real). V1 completada y verificada para el alcance acordado.
 
 La aceptación conserva los límites de Chromium, los viewports 1280x900 y 390x844,
 la ausencia de despliegue/TLS real y de auditorías exhaustivas. Sin tag ni release.
-Los tres avisos moderados transitivos descritos arriba siguen pendientes de una
-actualización compatible; no impiden registrar la aceptación acordada.
+Los avisos transitivos de aquel cierre forman parte de su evidencia histórica.
+El informe actual de dependencias se registra por separado.
 
 Los resultados pertenecen a 9650ffb y su CI, no a commits documentales posteriores.

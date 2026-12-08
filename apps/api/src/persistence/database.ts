@@ -11,7 +11,7 @@ export function requireUrl(name: 'DATABASE_URL' | 'TEST_DATABASE_URL'): string {
 }
 
 export function schemaName(schema: string): string {
-  if (schema !== 'app' && !/^p02_test_[a-f0-9]{32}$/.test(schema)) {
+  if (schema !== 'app' && !/^solicitudes_test_[a-f0-9]{32}$/.test(schema)) {
     throw new ConfigurationError('Esquema fuera del ámbito propio.');
   }
   return schema;

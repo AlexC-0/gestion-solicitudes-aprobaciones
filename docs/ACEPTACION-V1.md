@@ -2,7 +2,7 @@
 
 Fecha: 12 de noviembre de 2026. Alcance inalterado de [PROJECT_BRIEF](PROJECT_BRIEF.md).
 **V1 completada y verificada para el alcance funcional y de ejecución local acordado.**
-La fase de construcción y verificación ha finalizado.
+La construcción y verificación han finalizado.
 
 Evidencia final registrada: commit
 [9650ffbfcdd97e1d34f8049362edd1a2c8f802a2](https://github.com/AlexC-0/gestion-solicitudes-aprobaciones/commit/9650ffbfcdd97e1d34f8049362edd1a2c8f802a2)

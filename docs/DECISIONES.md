@@ -1,15 +1,18 @@
-# Decisiones del Proyecto 02
+# Decisiones de solicitudes y aprobaciones
 
 Las reglas funcionales del [PROJECT_BRIEF](PROJECT_BRIEF.md) se conservan.
 La definición inicial fue documental; su actualización está publicada en `5ef10e5`.
 La persistencia quedó cerrada en ff60200 con CI 43199015562 SUCCESS. Los apartados
-por fase conservan su contexto histórico; el estado vigente se recoge en STATUS.
+por operación conservan su contexto histórico; el estado vigente se recoge en STATUS.
+Los apartados de construcción siguientes son históricos, incluidos sus pendientes
+de aquel momento. Los nombres de workspaces se expresan con la denominación vigente.
+La aceptación final se registra en [ACEPTACION-V1](ACEPTACION-V1.md).
 
 ## Definido
 
 | Decisión | Motivo | Límite |
 | --- | --- | --- |
-| Proyecto independiente, una organización ficticia | Separar alcance y datos del Proyecto 01 | Sin copiar código, bases, configuración ni scripts operativos |
+| Aplicación independiente, una organización ficticia | Mantener alcance y datos propios | Sin copiar código, bases, configuración ni scripts operativos |
 | Roles excluyentes y permisos por relación | Separar solicitud y revisión | Sin administración de usuarios ni roles acumulados |
 | Revisor por tipo, fijado al enviar | Asignación determinista controlada por backend | Sin elección arbitraria ni reasignación |
 | Cinco estados y transiciones explícitas | Evitar resoluciones ambiguas | Terminales sin reapertura; contenido editable solo en borrador |
@@ -19,9 +22,9 @@ por fase conservan su contexto histórico; el estado vigente se recoge en STATUS
 | Backend como autoridad | Evitar manipulación e impedir acceso ajeno | Sesión para identidad/rol; 404 fuera de ámbito |
 | Sin reintentos automáticos de escrituras | Evitar repetir acciones sin confirmación | No se promete idempotencia no definida |
 
-## Base fullstack: decisiones de fase 02 — histórico
+## Arquitectura de la base fullstack — histórico
 
-- npm workspaces con @chamba/api y @chamba/web; raíz y workspaces privados.
+- npm workspaces con @gestion-solicitudes/api y @gestion-solicitudes/web; raíz y workspaces privados.
   Un único lockfile raíz. .npmrc exige engines y guarda versiones exactas.
 - Node.js >=24.13.0 <25 y npm >=11 <12. La API usa TypeScript estricto con NodeNext,
   imports .js y aplicación separada del arranque. Vite usa Bundler y JSX de React;
@@ -53,10 +56,10 @@ por fase conservan su contexto histórico; el estado vigente se recoge en STATUS
   contents: read, credenciales de checkout no persistidas y acciones fijadas por SHA.
   No hay bases, secretos, despliegues o jobs vacíos.
 
-## Versiones seleccionadas en fase 02 — histórico
+## Versiones de la base fullstack — histórico
 
 Consulta al registro oficial npm, instalación y npm ls sin conflictos de peers.
-Node.js 24.13.0 y npm 11.6.2 se comprobaron de nuevo en esta fase. El lockfile fija
+Node.js 24.13.0 y npm 11.6.2 se comprobaron de nuevo en esta implementación. El lockfile fija
 también las versiones transitivas; no se usan --force o --legacy-peer-deps.
 
 | Paquete | Versión |
@@ -85,7 +88,7 @@ Compatibilidad demostrada y ajustes:
   extensión de tipos Assertion (TS2428). Se seleccionó Vitest 4.1.12, compatible
   con Vite 8 y Node 24; typecheck y pruebas pasan sin skipLibCheck ni parches de tipos.
 - No se instalan pg, adaptador de sesiones, Argon2id, Zod ni Playwright: todavía no
-  tienen uso en esta fase. PostgreSQL y demás decisiones funcionales siguen pendientes.
+  tienen uso en esta implementación. PostgreSQL y demás decisiones funcionales siguen pendientes.
 
 Acciones verificadas en sus releases oficiales:
 
@@ -100,7 +103,7 @@ Referencias técnicas consultadas: [rutas Express 5](https://expressjs.com/en/gu
 Las declaraciones de engines y peers se consultaron en el registro oficial npm;
 la instalación estricta y la compilación validan la combinación elegida localmente.
 
-## Pendientes registrados al cerrar fase 02 — histórico
+## Pendientes registrados al cerrar la base fullstack — histórico
 
 - Modelo de datos, IDs, restricciones, migraciones y bases propias separadas de
   desarrollo/pruebas; concretar representación del evento inicial y concurrencia.
@@ -115,7 +118,7 @@ la instalación estricta y la compilación validan la combinación elegida local
   respuesta ante ausencia de revisor válido para un tipo.
 - Pruebas de persistencia, permisos y recorridos E2E cuando existan esas funciones.
 
-Estos pendientes corresponden al cierre de la fase 02.
+Estos pendientes corresponden al cierre de la base fullstack.
 
 ## Git y publicaciones
 
@@ -124,11 +127,11 @@ El repositorio público y su documentación inicial están publicados en
 `5ef10e52dcaf1c5229eb4cc3fb87fc6a186f25e7`.
 
 La base fullstack se publicó en b45c3f1, con CI 43191106078 SUCCESS.
-La primera CI de fase 03 (0850ddc) falló en npm ci. La reparación ff60200 ya está
+La primera CI de persistencia (0850ddc) falló en npm ci. La reparación ff60200 ya está
 publicada con CI 43199015562 SUCCESS. No hay despliegue.
-Resultados de cada fase en [STATUS](STATUS.md).
+Resultados de cada operación en [STATUS](STATUS.md).
 
-## Fase 03 — persistencia PostgreSQL — histórico
+## Persistencia PostgreSQL — histórico
 
 Se conserva PROJECT_BRIEF.md. El modelo concretado antes de las migraciones está
 estrechamente limitado a usuarios, tipos, solicitudes y eventos; las sesiones
@@ -158,7 +161,7 @@ Se documentan como limitación, sin afirmar ausencia de vulnerabilidades ni apli
 npm audit fix --force o un downgrade incompatible. Revisar actualizaciones compatibles.
 
 Estas decisiones sustituyen los pendientes de modelo, biblioteca Argon2id, provisión
-de seed y pruebas de persistencia de fase 02. Siguen pendientes autenticación,
+de seed y pruebas de persistencia de la base fullstack. Siguen pendientes autenticación,
 adaptador de sesiones, CSRF, permisos, negocio, concurrencia de resoluciones y E2E.
 
 ## Reparación de instalación posterior a 0850ddc — publicada en ff60200
@@ -199,9 +202,9 @@ indiscriminadamente para ocultar un error.
 La validación nueva es Windows con Node 24.13.0/npm 11.19.1. WSL no pudo iniciar
 por servicio deshabilitado y Docker no tenía daemon disponible; no se instaló ni
 habilitó infraestructura. Linux/Node 24.22.2 y el bootstrap de CI requieren el nuevo
-run remoto tras publicar; la fase 03 no se declara cerrada antes de su SUCCESS.
+run remoto tras publicar; la persistencia no se declara cerrada antes de su SUCCESS.
 
-## Fase 04 — autenticación
+## Autenticación
 
 El contrato se escribió en [AUTENTICACION](AUTENTICACION.md) antes del código.
 La sesión PostgreSQL identifica al usuario y consulta su rol actual; no implementa
@@ -256,17 +259,17 @@ SameSite=Lax y synchronizer token. No es una auditoría externa ni autorización
 para desplegar.
 
 Pendiente: autorización de borradores propios y flujos de solicitudes, concurrencia
-de resoluciones, TLS/proxy de un despliegue y CI remota de esta nueva fase.
+de resoluciones, TLS/proxy de un despliegue y CI remota de esta implementación.
 No se implementan registro, recuperación, OAuth, MFA o administración.
 
-## Fase 05 — borradores propios
+## Borradores propios
 
 Contrato definido en [SOLICITUDES](SOLICITUDES.md) antes de implementar API y
 pantallas. La autenticación quedó cerrada en 36806c8, CI 43202926347 SUCCESS
-(64 pruebas); ese resultado no se atribuye a esta fase.
+(64 pruebas); ese resultado no se atribuye a esta implementación.
 
 - Cinco endpoints, objetos/query estrictos; paginación por desplazamiento de 20,
-  máximo 100 y desempate por UUID descendente. Sin filtros en esta fase.
+  máximo 100 y desempate por UUID descendente. Sin filtros en esta implementación.
 - Ámbito SQL común para lista/detalle conforme al brief; revisor nunca ve borradores.
   No se construye bandeja de revisores. Editar exige autor y borrador dentro del bloqueo.
 - Sin dependencias ni migraciones nuevas. Evento y creación atómicos; editar no
@@ -284,11 +287,11 @@ pantallas. La autenticación quedó cerrada en 36806c8, CI 43202926347 SUCCESS
 Los avisos moderados/allowScripts ya documentados se conservan. No se amplían
 dependencias ni infraestructura. Sin envío, asignación, cancelación, resolución,
 administración ni despliegue. Resultados locales y límites reales en STATUS.
-## Fase 06 — envío, cancelación y consulta del revisor
+## Envío, cancelación y consulta del revisor
 
 Contrato ampliado en SOLICITUDES antes del código.
-Fase 05 cerrada en 7571f83 / CI 43207099040 SUCCESS (88 pruebas).
-Ese resultado es histórico; la fase 06 exige publicación manual y CI propias.
+Borradores propios publicados en 7571f83 / CI 43207099040 SUCCESS (88 pruebas).
+Ese resultado es histórico; la implementación de envío y cancelación exige publicación manual y CI propias.
 
 - Acciones POST explícitas con {} o sin cuerpo. Sin query/campos controlados
   por el cliente. Autoría/rol y estado se comprueban con bloqueo en la transacción.
@@ -310,9 +313,9 @@ Ese resultado es histórico; la fase 06 exige publicación manual y CI propias.
 - Sin cambios de migraciones, dependencias o infraestructura. Sin aprobación,
   rechazo, administración ni despliegue. Resultados reales en STATUS.
 
-## Fase 07 — aprobación y rechazo
+## Aprobación y rechazo
 
-Fase 06 publicada en f1a10a7 y CI 43210342557 SUCCESS (115 pruebas).
+Envío y cancelación publicados en f1a10a7 y CI 43210342557 SUCCESS (115 pruebas).
 Se amplió SOLICITUDES antes del código. La CI anterior no acredita esta entrega.
 
 - POST aprobar/rechazar separados; cuerpo JSON estricto. Comentario opcional de
@@ -324,7 +327,7 @@ Se amplió SOLICITUDES antes del código. La CI anterior no acredita esta entreg
 - Estado, finalización y evento comparten transacción y fecha SQL posterior al
   bloqueo. Comentario/motivo reside solo en el evento. No cambia contenido,
   asignación o envío; se conservan ambas migraciones publicadas.
-- Reutilización del helper de bloqueo de fase 06 para demostrar espera real de
+- Reutilización del helper de bloqueo de envío y cancelación para demostrar espera real de
   dos competidores; ninguna infraestructura genérica de workflows/idempotencia.
 - Formularios específicos en ReviewActions: confirmación definitiva, validación,
   foco y retorno, bloqueo durante escritura, resultado incierto sin reintento
@@ -337,10 +340,10 @@ Se amplió SOLICITUDES antes del código. La CI anterior no acredita esta entreg
 Sin dependencias nuevas, administración, reasignación ni despliegue. Las evidencias
 locales y A01–A13 se relacionan en STATUS; V1 no se declara cerrada.
 
-## Fase 08 — candidata V1 y navegador reproducible
+## Candidata V1 y navegador reproducible
 
 Base 78404615d5ecb87c14ec20e43caf4c033e08970b con CI 43215189948 SUCCESS,
-144 pruebas. El fallo anterior de fecha es histórico. La fase incorpora aceptación
+144 pruebas. El fallo anterior de fecha es histórico. La verificación incorpora aceptación
 local y E2E, sin ampliar producto ni cambiar migraciones.
 
 - Playwright Test 1.65.0 fijado tras comprobar engines >=20 y compatibilidad con
@@ -367,4 +370,21 @@ local y E2E, sin ampliar producto ni cambiar migraciones.
   force, overrides incompatibles o actualizaciones masivas.
 
 La aceptación remota final requiere publicación manual y CI del nuevo commit.
-Sin tags, releases, despliegue o cambios de CV/portfolio.
+Sin tags, releases ni despliegue.
+
+## Identidad de la aplicación y compatibilidad
+
+La interfaz utiliza Gestión de solicitudes y aprobaciones como título único.
+La cabecera conserva la navegación y el pie no incorpora lemas del proceso de
+aprendizaje. Formación continúa siendo un tipo funcional de solicitud.
+
+Los workspaces privados se llaman @gestion-solicitudes/api y
+@gestion-solicitudes/web. Sus consumidores se limitan a manifiestos, enlaces del
+lockfile, comandos de workspaces y documentación de este repositorio; no hay
+paquetes publicados ni imports de esos nombres en la aplicación. Se actualizan
+las cuatro referencias del lockfile sin variar dependencias, versiones o integridades.
+
+Los nombres efímeros de CI y esquemas de pruebas se actualizan con sus consumidores
+y validaciones estrictas. Los roles PostgreSQL persistidos y los identificadores
+de cookie y sincronización entre pestañas se conservan para mantener compatibilidad.
+Contratos en [PERSISTENCIA](PERSISTENCIA.md) y [AUTENTICACION](AUTENTICACION.md).

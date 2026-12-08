@@ -3,7 +3,7 @@ import { tmpdir } from 'node:os';
 import { basename, dirname, join, resolve } from 'node:path';
 import { expect, it, vi } from 'vitest';
 import type pg from 'pg';
-import { createPool, requireUrl, transaction } from '../../src/persistence/database.js';
+import { createPool, requireUrl, schemaName, transaction } from '../../src/persistence/database.js';
 import { migrate, migrationsDirectory } from '../../src/persistence/migrate.js';
 import { generateCredentials, seed, seedAccounts } from '../../src/persistence/seed.js';
 import { withTestSchema } from './isolation.js';
@@ -26,7 +26,7 @@ it('aplica y registra migraciones una sola vez', async () => {
 });
 
 it('revierte el DDL y registro de una migración fallida', async () => {
-  const dir = await mkdtemp(join(tmpdir(),'p02-migrations-'));
+  const dir = await mkdtemp(join(tmpdir(),'solicitudes-migrations-'));
   try {
     await copyFile(join(migrationsDirectory,'202611120001_initial.sql'),join(dir,'202611120001_initial.sql'));
     await copyFile(join(migrationsDirectory,'202611120002_sessions.sql'),join(dir,'202611120002_sessions.sql'));
@@ -38,7 +38,7 @@ it('revierte el DDL y registro de una migración fallida', async () => {
       expect((await pool.query('SELECT count(*)::int AS n FROM pgmigrations')).rows[0].n).toBe(2);
     });
   } finally {
-    if(dirname(resolve(dir))===resolve(tmpdir())&&basename(dir).startsWith('p02-migrations-'))await rm(dir,{recursive:true,force:true});
+    if(dirname(resolve(dir))===resolve(tmpdir())&&basename(dir).startsWith('solicitudes-migrations-'))await rm(dir,{recursive:true,force:true});
   }
 });
 
@@ -181,15 +181,20 @@ it('rechaza el destino de desarrollo por su identidad real, incluso con URL alte
   const alias = new URL(dev);alias.searchParams.set('application_name','isolation-proof');
   const beforePool=createPool(dev);
   try{
-    const before=(await beforePool.query("SELECT nspname FROM pg_namespace WHERE nspname LIKE 'p02_test_%' ORDER BY nspname")).rows;
+    const before=(await beforePool.query("SELECT nspname FROM pg_namespace WHERE nspname LIKE 'solicitudes_test_%' ORDER BY nspname")).rows;
     let invoked=false;
     await expect(withTestSchema(async()=>{invoked=true;},alias.toString())).rejects.toThrow('Destino rechazado');
     expect(invoked).toBe(false);
-    expect((await beforePool.query("SELECT nspname FROM pg_namespace WHERE nspname LIKE 'p02_test_%' ORDER BY nspname")).rows).toEqual(before);
+    expect((await beforePool.query("SELECT nspname FROM pg_namespace WHERE nspname LIKE 'solicitudes_test_%' ORDER BY nspname")).rows).toEqual(before);
   }finally{await beforePool.end();}
 });
 
 it('exige TEST_DATABASE_URL y conserva esquemas de otras ejecuciones', async () => {
+  for (const invalid of ['public', 'app_extra', 'solicitudes_test_', 'solicitudes_test_' + 'a'.repeat(31),
+    'solicitudes_test_' + 'a'.repeat(33), 'solicitudes_test_' + 'A'.repeat(32), 'solicitudes_test_' + 'g'.repeat(32),
+    'solicitudes_test_' + 'a'.repeat(32) + ';DROP SCHEMA app']) {
+    expect(() => schemaName(invalid)).toThrow('Esquema fuera del ámbito propio');
+  }
   vi.stubEnv('TEST_DATABASE_URL','');
   try{await expect(withTestSchema(async()=>{})).rejects.toThrow('Falta TEST_DATABASE_URL');}finally{vi.unstubAllEnvs();}
   await withTestSchema(async(outer,outerSchema)=>{

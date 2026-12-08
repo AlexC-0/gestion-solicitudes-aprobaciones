@@ -1,5 +1,5 @@
 {
-  "name": "@chamba/web",
+  "name": "@gestion-solicitudes/web",
   "version": "0.1.0",
   "private": true,
   "type": "module",
